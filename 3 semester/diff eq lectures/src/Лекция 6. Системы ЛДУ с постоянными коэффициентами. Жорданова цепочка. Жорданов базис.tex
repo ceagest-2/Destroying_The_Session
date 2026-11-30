@@ -84,7 +84,7 @@
     является решением уравнения (\ref{eq:1}), тогда любая их линейная комбинация также является решением уравнения (\ref{eq:1}). \\
     Теперь предположим, что $x(t)$ --- какое-то решение уравнения (\ref{eq:1}), и будем считать, что $x(0) = x_0$. Так как $v_1, \dots, v_n$ линейно
     независимы, тогда их можно считать базисом. Отсюда следует, что \[\exists! \ c_1^0, c_2^0, \dots, c_n^0 \in \mathbb{C}: x_0 = \sum_{k = 1}^{n}
-    c_k^0 \cdot v_k\] Рассмотрим новую функцию \[\widetilde{x}(t) = \sum_{k = 1}^{n} c_k \cdot v_k \cdot e^{\lambda_k \cdot t}\]
+    c_k^0 \cdot v_k\] Рассмотрим новую функцию \[\widetilde{x}(t) = \sum_{k = 1}^{n} c^0_k \cdot v_k \cdot e^{\lambda_k \cdot t}\]
     Утверждается, что такая функция является решением уравнения (\ref{eq:1}), причём \[\widetilde{x}(0) = x_0\]
     Следовательно, $x(t)$ и $\widetilde{x}(t)$ удовлетворяют одному и тому же начальному условию, и $\widetilde{x}(t)$ --- решение уравнения (\ref{eq:1}).
     Тогда по теореме о $\exists!$ решения задачи Коши, $x(t)$ и $\widetilde{x}(t)$ локально совпадают. Отсюда по теореме о продолжении решений получаем
@@ -174,7 +174,7 @@ $v_{k_1+1}$ с собственным значением $\lambda_2$. \\ \dots \
 \[\psi_{K_j + p}(t) = \varphi_{K_j+p}(t) \cdot e^{\lambda_j t}\]
 
 \begin{lemma}
-    $\forall j \in \left[1, l\right] \ \forall p \in \left[1, k_j\right]$ справедливы следующие равенства:
+    $\forall j \in \left[1, l\right] \ \forall p \in \left[2, k_j\right]$ справедливы следующие равенства:
     \begin{enumerate}
         \item \[\dot{\varphi}_{K_j+p}(t) = \varphi_{K_j + p - 1}(t)\]
         \item \[A \cdot \varphi_{K_j+p} (t) = \lambda_j \cdot \varphi_{K_j+p} (t) + \varphi_{K_j + p - 1}(t)\]    
