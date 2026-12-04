@@ -86,13 +86,30 @@
 \section{Матричная экспонента}
 
 \begin{definition}
-    Пусть $A \in \M_n(\mathbb{R})$ --- матрица с вещественными коэффициентами, тогда матричной экспонентой называют ряд \[e^A = E + \frac{A}{1!} + 
-    \frac{A^2}{2!} + \dots + \frac{A^m}{m!} + \dots\]
+    Пусть $A \in \mathcal{M}_n(\mathbb{R})$ --- матрица с вещественными коэффициентами, тогда матричной экспонентой называют ряд 
+    \begin{equation} \label{eq:2}
+        e^A = E + \frac{A}{1!} + \frac{A^2}{2!} + \dots + \frac{A^m}{m!} + \dots
+    \end{equation}
 \end{definition}
+
+\begin{statement}
+    $ \forall A\in \mathcal{M}_{n\times n} (\mathbb{R})$ ряд \eqref{eq:2} сходится, причём $\forall a>0$ ряд \eqref{eq:2} сходится равномерно на компакте
+    \[ \mathcal{K} = \{ A\in \mathcal{M}_{n\times n} (\mathbb{R}) \; | \; \lVert A \rVert \leq a \} \] 
+\end{statement}
+
+\begin{proof}
+    Доказательство опирается на следующий факт (он легко вытекает из неравенства $\lVert \mathcal{A} \circ  \mathcal{B} \rVert \leq \lVert \mathcal{A}  \rVert \cdot \lVert \mathcal{B} \rVert$)
+    \[ \lVert A^k \rVert \leq \lVert A \rVert ^ k  \ k\in \mathbb{Z}_+  \]
+    Тогда:
+    \[ \lVert e^A \rVert = \left \lVert \sum_{k=0}^{+\infty} \frac{A^k}{k!} \right \rVert \leq \sum_{k=0}^{+\infty} \frac{\lVert A^k \rVert}{k!} \leq \sum_{k=0}^{+\infty} \frac{\lVert A \rVert ^k }{k!} = e^{\lVert A \rVert} < e^a < \infty \]    
+\end{proof}
 
 \noindent \textbf{Свойства матричной экспоненты:}
 \begin{enumerate}
     \item Пусть $A = \diag(\lambda_1, \dots, \lambda_n)$, тогда $e^A = \diag(e^{\lambda_1}, \dots, e^{\lambda_n})$.
+    \begin{proof}
+        Очевидно вытекает из второго свойства.
+    \end{proof}
     \item Если $A$ --- блочно-диагональная матрица,
     \[A = \begin{pmatrix}
             \sqbox{B_1} & 0 & \cdots & 0 \\
@@ -107,9 +124,65 @@
             \vdots & \ddots & \ddots & 0 \\
             0 & \cdots & 0 & \sqbox{e^{B_k}}
         \end{pmatrix} \]
+    \begin{proof}
+        Несложно показать, что $\forall k \in \mathbb{Z}_{+}$
+            \[ A^k = 
+        \begin{pmatrix}
+                \boxed{B_1^k} & 0 & \cdots & 0 \\
+                0 & \boxed{B_2^k} & \ddots & \vdots \\
+                \vdots & \ddots & \ddots & 0 \\
+                0 & \cdots & 0 & \boxed{B_s^k}
+        \end{pmatrix}\]
+        Тогда, вспоминая определение матричной экспоненты и правило сложения квадратных матриц, получаем:
+        \[e^A = 
+        \begin{pmatrix}
+            \boxed{e^{\displaystyle B_1}} & 0 & \cdots & 0 \\
+            0 & \boxed{e^{\displaystyle B_2}} & \ddots & \vdots \\
+            \vdots & \ddots & \ddots & 0 \\
+            0 & \cdots & 0 & \boxed{e^{\displaystyle B_s}}
+        \end{pmatrix} \] 
+    \end{proof}
     \item Если $A \cdot B = B\cdot A$, то $e^{A + B} = e^A \cdot e^B$.
+    \begin{proof}
+        Вспомним бином Ньютона:
+        \[ (a+b)^k = \sum_{s=0}^{k} C_k^s a^s b^{k-s} \]
+        Кроме того, легко показать, что
+        \[ AB = BA \implies A^kB^l = B^lA^k \quad \forall k,l \in \mathbb{Z}_+ \]
+        Складывая эти гениальные наблюдения воедино со здравым смыслом, получаем:
+        \[ e^{A+B} = \sum_{k=0}^{+\infty} \frac{(A+B)^k}{k!} = \sum_{k=0}^{+\infty} \sum_{s=0}^{k} \frac{1}{k!} C_k^s A^s B^{k-s} = \sum_{k=0}^{+\infty} \sum_{s=0}^{k} \frac{1}{s! (k-s)!} A^sB^{k-s} \]   
+    \[ e^A \cdot e^B = \left(E + \frac{A}{1!} + \ldots + \frac{A^s}{s!}+ \ldots \right) \left(E+ \frac{B}{1!} + \ldots + \frac{B^{k-s}}{(k-s)!} + \ldots \right) = \sum_{k=0}^{+\infty} \sum_{s=0}^{k} \frac{1}{s! (k-s)!} A^s B^{k-s} \]
+    \end{proof}
     \item Если $N^k = 0$, то $\displaystyle e^N = E + \frac{N}{1!} + \dots + \frac{N^{k - 1}}{(k - 1)!}$.
-    \item Если $J_n(\lambda)$ --- Жорданова клетка, то \[e^{J_n(\lambda) t} = e^{\lambda t}
+    \begin{proof}
+        Очевидное следствие определения.
+    \end{proof}
+    \item Если $J_n(\lambda)$ --- Жорданова клетка, то \[e^{J_n(\lambda) t} = e^{ \lambda t}
+    \begin{pmatrix}
+            \displaystyle 1 & \displaystyle \frac{t}{1!} & \displaystyle \frac{t^2}{2!} & \cdots
+            & \displaystyle \frac{t^{n-1}}{(n-1)!} \\
+            \displaystyle 0 & \displaystyle 1 & \displaystyle \frac{t}{1!} & \cdots
+            & \displaystyle \frac{t^{n-2}}{(n-2)!} \\
+            \displaystyle 0 & \displaystyle 0 & \displaystyle 1 & \ddots & \vdots \\
+            \vdots & \vdots & \ddots & \ddots & \displaystyle \frac{t}{1!} \\
+            \displaystyle 0 & \displaystyle 0 & \cdots & \displaystyle 0 & \displaystyle 1
+        \end{pmatrix} \]
+    \begin{proof}
+        Заметим, что
+        \[ J_n(\lambda) = \lambda E_n + N, \quad N = \underbrace{
+        \begin{pmatrix}
+            0 & 1 & 0 & \cdots & 0 \\
+            0 & 0 & 1 & \ddots & \vdots \\
+            \vdots & \ddots & \ddots & \ddots & 0 \\
+            0 & \cdots & 0 & 0 & 1 \\
+            0 & \cdots & \cdots & 0 & 0
+        \end{pmatrix}
+        }_{n}  
+    \]
+    Также совершенно очевидно, что:
+    \[ (\lambda E_n) N = N(\lambda E_n) \] 
+    Тогда: 
+    \[ e^{ J_n(\lambda) t} = e^{ \lambda E_n t+ Nt} = [\text{свойство 3}] = e^{ \lambda E_n t} \cdot e^{ Nt} = [\text{свойство 4}] = \] 
+    \[= e^{ \lambda t} \left( E+ \frac{Nt}{1!} + \ldots + \frac{N^{n-1}t^{n-1}}{(n-1)!}\right) = e^{\lambda t}
     \begin{pmatrix}
             \displaystyle 1 & \displaystyle \frac{t}{1!} & \displaystyle \frac{t^2}{2!} & \cdots
             & \displaystyle \frac{t^{n-1}}{(n-1)!} \\
@@ -119,11 +192,12 @@
             \vdots & \vdots & \ddots & \ddots & \displaystyle \frac{t}{1!} \\
             \displaystyle 0 & \displaystyle 0 & \cdots & \displaystyle 0 & \displaystyle 1
         \end{pmatrix} \] 
+    \end{proof}
     \item Если $A = S B S^{-1}$, то $e^A = S e^B S^{-1}$.
     \begin{proof}
         Верность вытекает из следующего наблюдения:
-        \[A^N = (S B S^{-1}) \cdot (S B S^{-1}) \cdot\dots{\cdot} \ (S B S^{-1}) = [S^{-1} S = E] = S B^N S^{-1}\]
-        \[e^A = E + \frac{A}{1!} + \dots + \frac{e^{A^m}}{m!} + \dots = S S^{-1} + \frac{S B S{-1}}{1!} + \dots + \frac{SB^mS^{-1}}{m!} + \dots = \]
+        \[A^n = (S B S^{-1}) \cdot (S B S^{-1}) \cdot\dots{\cdot} \ (S B S^{-1}) = [S^{-1} S = E] = S B^n S^{-1}\]
+        \[e^A = E + \frac{A}{1!} + \dots + \frac{A^m}{m!} + \dots = S S^{-1} + \frac{S B S^{-1}}{1!} + \dots + \frac{SB^mS^{-1}}{m!} + \dots = \]
         \[= S \left(E + \frac{B}{1!} + \dots + \frac{B^m}{m!} + \dots\right)S^{-1} = S e^B S^{-1}\]
     \end{proof} 
     \item $\det e^A = e^{\tr A}$, где $\tr A$ --- след матрицы $A$.
@@ -155,7 +229,8 @@
     \end{proof}
     \item $\displaystyle \frac{d}{dt} e^{A t} = A e^{At}$
     \begin{proof}
-        \[\frac{d}{dt} e^{At} = \frac{d}{dt} \sum_{k = 0}^{\infty } \frac{A^k t^k}{k!} = \sum_{k = 0}^{\infty} \frac{d}{dt} \left(\frac{A^k t^k}{k!}\right)
+        \[\frac{d}{dt} e^{At} = \frac{d}{dt} \sum_{k = 0}^{\infty } \frac{A^k t^k}{k!} = [\text{теорема о дифференцировании равномерно сходящихся рядов}] = \]
+        \[= \sum_{k = 0}^{\infty} \frac{d}{dt} \left(\frac{A^k t^k}{k!}\right)
         = \sum_{k = 1}^{\infty} \frac{A^k t^{k-1}}{(k-1)!} = A \sum_{k = 0}^{\infty} \frac{A^k t^k}{k!} = A e^{At}\]
     \end{proof}
 \end{enumerate}
@@ -196,8 +271,8 @@
 
 Пусть $(X, \rho)$ --- метрическое пространство.
 \begin{definition}
-    $\{x_n\}_{n = 1}^\infty \subset X$ --- фундаментальная последовательность, если \[\forall \varepsilon > 0 \ \exists N \in \mathbb{N}: \forall n \geq N 
-    \hookrightarrow \rho(x, x_n) < \varepsilon\]
+    $\{x_n\}_{n = 1}^\infty \subset X$ --- фундаментальная последовательность, если \[\forall \varepsilon > 0 \ \exists N \in \mathbb{N}: \forall n, m \geq N 
+    \hookrightarrow \rho(x_n, x_m) < \varepsilon\]
 \end{definition}
 
 \begin{definition}
@@ -212,61 +287,49 @@
         \item $(X, \rho)$ --- полное метрическое пространство, $Y \subset X$ --- замкнутое (относительно $\rho$), тогда $(Y, \rho|_y)$ --- полное 
         метрическое пространство. 
         \item $K \subset \mathbb{R}$ --- отрезок, $C(K)$ --- непрерывные вектор-функции на $K$ ($u \in C(K), \ u : K \to \mathbb{R}^n$). Введём норму 
-        \[||u|| = \sup_{x \in K} |u(x)|, \quad \rho(u_1, u_2) = ||u_1 - u_2||\] Тогда $(C(k), \rho)$ --- полное метрическое пространство.
+        \[||u|| = \sup_{x \in K} |u(x)|, \quad \rho(u_1, u_2) = ||u_1 - u_2||\] Тогда $(C(K), \rho)$ --- полное метрическое пространство.
     \end{enumerate}
 \end{example}
 
 \begin{remark}
-    Пусть $u_n \in C(K), \ n \in \mathbb{N}$, $u \in C(k)$. Тогда \[||u_n - u|| \to 0, \ n \to \infty \Longleftrightarrow
+    Пусть $u_n \in C(K), \ n \in \mathbb{N}$, $u \in C(K)$. Тогда \[||u_n - u|| \to 0, \ n \to \infty \Longleftrightarrow
     u_n \underset{n \to \infty}{\overset{K}{\rightrightarrows}} u\]
 \end{remark}
 
 \begin{definition}
-    Пусть $(X, \rho)$ --- метрическое пространство, $\mathcal{A}: X \to X$ --- сжимающий оператор, если 
-    \[\exists q \in (0, 1): \ \forall x, y \in X \hookrightarrow \rho(\mathcal{A}x, \mathcal{A}y) \leq \rho(x, y)\]
+    Пусть $(X, \rho)$ --- метрическое пространство, $\mathcal{A}\colon X \to X$ --- сжимающий оператор, если 
+    \[\exists q \in (0, 1): \ \forall x, y \in X \hookrightarrow \rho(\mathcal{A}x, \mathcal{A}y) \leq q \cdot \rho(x, y)\]
 \end{definition}
 
 \begin{definition}
-    Пусть $\mathcal{A}: X \to X$. $x \in X$ называется неподвижной точкой оператора $\mathcal{A}$, если $\mathcal{A}x = x$.
+    Пусть $\mathcal{A}\colon X \to X$. Точка $x \in X$ называется неподвижной точкой оператора $\mathcal{A}$, если $\mathcal{A}x = x$.
 \end{definition}
 
 \begin{theorem}[Банаха]
-    Пусть $(X, \rho)$ --- полное метрическое пространство, а $\mathcal{A}: X \to X$ --- сжимающий оператор с коэффициентом $q \in (0, 1)$, 
-    тогда \[\exists! \ x \in X: \ \mathcal{A}x = x\]
+    Пусть $(X, \rho)$ --- полное метрическое пространство, $\mathcal{A}\colon X \to X$ --- сжимающий оператор с коэффициентом $q \in (0, 1)$. 
+    Тогда \[\exists! x \in X: \ \mathcal{A}x = x\]
 \end{theorem}
 
 \begin{proof}
     Зафиксируем $x_0 \in X$, рассмотрим последовательность $x_n = \mathcal{A}^n x_0$, где \[\mathcal{A}^n = \underbrace{\mathcal{A} \circ \mathcal{A}
     \circ \dots \circ \mathcal{A}}_n, \quad \text{то есть, } x_n = \mathcal{A} x_{n-1}, \ n \in \mathbb{N}\]
-    Тогда \[\rho(x_n, x_{n+1}) = \rho(\mathcal{A}x_{n-1}, \mathcal{A}x_n) \leq q \cdot \rho(x_{n-1}, x_n) \leq q^n \cdot \rho(x_0, x_1)\]
+    Тогда \[\rho(x_n, x_{n+1}) = \rho(\mathcal{A}x_{n-1}, \mathcal{A}x_n) \leq q \cdot \rho(x_{n-1}, x_n) \leq \ldots \leq q^n \cdot \rho(x_0, x_1)\]
     Теперь оценим расстояние между двумя произвольными элементами последовательности (без ограничения общности считаем, что $n < m$): 
     \[\rho(x_n, x_m) \leq \rho (x_n, x_{n+1}) + \dots + \rho(x_{m - 1}, x_m) \leq (q^n + q^{n+1} + \dots + q^{m-1}) \rho(x_0, x_1)\]
     Добавим бесконечное число слагаемых и получим сумму бесконечно убывающей геометрической прогрессии: 
     \[\rho(x_n, x_m) < (q^n + q^{n+1} + \dots) \rho(x_0, x_1) = \frac{q^n}{1 - q} \rho(x_0, x_1)\]
     Теперь зафиксируем $\varepsilon > 0$ и найдём $N \in \mathbb{N}: \ \displaystyle \frac{q^N}{1 - q} < \varepsilon$. Такое $N$ всегда найдётся,
     потому что $q \in (0, 1)$, и величину $\displaystyle \frac{q^N}{1 - q}$ мы можем сделать сколь угодно малой. Получается, 
-    \[\forall \varepsilon > 0 \ \exists N \in \mathbb{N}: \ \forall n, m \geq N \hookrightarrow \rho(x_n, x_m) < \varepsilon \Longleftrightarrow
+    \[\forall \varepsilon > 0 \ \exists N \in \mathbb{N}: \ \forall n, m \geq N \hookrightarrow \rho(x_n, x_m) < \varepsilon \cdot \rho(x_0, x_1) \Longleftrightarrow
     \{x_n\}_{n = 1}^\infty \text{ --- фундаментальна}\]
-    Тогда, в силу полноты пространства $(X, \rho)$, существует $x \in X: \ x_n \to x, \ n \to \infty$. \\ Покажем, что $\mathcal{A} x = x$: действительно,
+    Тогда, в силу полноты пространства $(X, \rho)$, существует $x \in X: \ x_n \to x, \ n \to \infty$. \\ Покажем, что $\mathcal{A} x = x$. 
+    Действительно,
     рассмотрим \[\rho(\mathcal{A}x_n, \mathcal{A}x) \leq q \cdot \rho(x_n, x) \to 0, n \to \infty \Longrightarrow \mathcal{A}x_n \to \mathcal{A}x, \ 
     n \to \infty\] Но вспомним, что $\mathcal{A}x_n = x_{n+1}$, а для последовательности $\{x_n\}_{n = 1}^\infty$ мы доказали, что $x$ является её пределом.
     А так как последовательность $\{\mathcal{A} x_n\}_{n = 1}^\infty$ отличается от последовательности $\{x_n\}_{n = 1}^\infty$ только первым членом, то их 
     пределы совпадают, а значит, $x = \mathcal{A}x$. \\
-    Теперь покажем, что неподвижная точка у $\mathcal{A}$ единственна: от противного, пусть есть две точки $x, y \in X: \ \mathcal{A}x = x, \ \mathcal{A}y 
+    Теперь покажем, что неподвижная точка у $\mathcal{A}$ единственна. От противного, пусть есть две точки $x, y \in X: \ \mathcal{A}x = x, \ \mathcal{A}y 
     = y, \ x \neq y$. Тогда \[0 < \rho(x, y) = \rho(\mathcal{A}x, \mathcal{A}y) \leq q \cdot \rho(x, y) < [q < 1] < \rho(x, y)\]
     Получили противоречие, следовательно, $x = y$.
 \end{proof}
-
-\begin{theorem}[о $\exists!$ решения задачи Коши]
-    Пусть $f \in C(G), \ G \subset \mathbb{R}^{n+1}$ --- область, $f \in \Lip^{loc}_y(G)$, тогда $\forall (x_0, y_0) \in G \ \exists I \subset \mathbb{R}$ --- 
-    интервал, $x_0 \in I$ и $\exists y : I \to \mathbb{R}^n:$
-    \[\left\{ \begin{array}{l}
-        y'(x) = f(x, y(x)) \\ y(x_0) = y_0
-    \end{array}\right. \quad \forall x \in I \tag{*} \label{eq:1}\]
-    Причём любое другое решение задачи Коши (\ref{eq:1}) локально совпадает с $y(x)$.
-\end{theorem}
-
-\begin{lemma}
-    Если $f \in C(G)$, то \[y: I \to \mathbb{R}^n \text{ --- решение З. К. (\ref{eq:1}) } \Longleftrightarrow y(x) = y_0 + \int_{x_0}^{x} f(x, y(s)) \,ds \]
-\end{lemma}
 \end{document}
