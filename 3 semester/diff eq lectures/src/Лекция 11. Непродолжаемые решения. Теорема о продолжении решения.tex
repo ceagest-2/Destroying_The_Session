@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+
+\newcommand{\lectureNumber}{11}
+\newcommand{\lectureTitle}{Непродолжаемые решения. Теорема о продолжении решений для линейных дифференциальных уравнений с переменными коэффициентами}
+\newcommand{\courseName}{Элементы дифференциальных уравнений}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\teor}{\mathrm{\text{Теор.}}^{\ast}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Если хочешь рассмешить Бога, расскажи ему о своих планах}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Саулин Сергей Михайлович \par}
+    {\large Автор: \href{https://t.me/ceagest}{Юра} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Непродолжаемые решения}
+
+Для начала введём несколько обозначений, чтобы по сто раз их потом не прописывать. \\
+Пусть теорема существования и единственности решения задачи Коши будет обозначаться у нас $\teor$, а 
+задача Коши из $\teor$ будет просто обозначаться $(\ast)$. Мы рассматриваем дифференциальные уравнения $y' = f(x, y)$, записанные в нормальной форме. Кроме того, по определению, область определения произвольного решения $y(x)$ задачи Коши --- интервал, который мы условились обозначать $D(y)$. \\
+Теперь к делу.
+
+\begin{definition}
+    Решение $\widehat{y}(x)$ задачи Коши $(\ast)$ --- \textbf{продолжение} решения $y(x)$, если 
+    \[D(y) \subset D(\widehat{y}) \quad \text{ и } \quad \widehat{y}(x) = y(x) \; \; \forall x \in D(y)\]
+\end{definition}
+
+\begin{definition}
+    Говорят, что $y(x)$ --- \textbf{непродолжаемое} решение ЗК $(\ast)$, если любое продолжение $y(x)$ совпадает с $y(x)$.
+\end{definition} \leavevmode
+\\
+В качестве примера рассмотрим уравнение $y' = y^2$, называемое \textit{уравнением взрыва}. В нём разделяются переменные, и его можно явно решить.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\linewidth]{уравнение взрыва.jpg}
+\end{figure} \leavevmode
+\\
+Кроме того, можно показать, что для любого начального условия решения уходит на бесконечность за конечное время, то есть существует такая константа $C$, что решение определено на интервале $(x_0, C)$, и при приближении с $C$ слева решение уходит на бесконечность. При этом, если мы ограничимся рассмотрением интервала меньшего, чем $(x_0, C)$, для решения, на нём определённого, данное будет являться продолжением, а само данное решение является непродолжаемым (причём вправо), так как, если рассматривать времена, большие $C$, наша функция будет, в частности, разрывна, что невозможно для функции, являющейся решением задачи Коши. \\
+Естественно рассматривать именно непродолжаемые решения, так как они, в каком то смысле, содержат в себе все другие решения.
+
+\begin{theorem} \label{th:1.1}
+    Пусть выполнены условия $\teor$. Тогда $\forall (x_0, y_0) \in G$ существует единственное непродолжаемое решение ЗК $(\ast)$, которое является продолжением любого другого решения ЗК $(\ast)$.
+\end{theorem}
+
+\begin{proof}
+    Пусть $Y$ --- множество всех решений задачи Коши $(\ast)$ с начальными условиями в точке $(x_0, y_0)$. Из $\teor$ следует, что $Y \neq \varnothing$. \\
+    Определим функцию 
+    \[y(x) = \widehat{y}(x), \; \; x \in D(\widehat{y}), \; \; \widehat{y} \in Y\]
+    \[D(y) = \bigcup_{\widehat{y} \in Y} D(\widehat{y})\]
+    Почему определение вообще корректно? Могло же так получиться, что на пересечении областей определения два решения ЗК $(\ast)$ принимают разные значения? \\
+    На самом деле такого не может произойти, что прямо следует из теоремы существования и единственности решения задачи Коши в целом, доказанной в конце предыдущей лекции. \\
+    Заметим, что 
+    \begin{enumerate}
+        \item $D(y) \subset \mathbb{R}$ --- интервал, так как является открытым как объединение открытых, и связным, так как $x_0 \in D(\widehat{y}) \; \; \forall \widehat{y} \in Y$
+        \item $y(x)$ --- решение ЗК $(\ast)$, так как 
+        \[\forall x \in D(y) \; \; \exists \widehat{y} \in Y: y(x) = \widehat{y}(x)\]
+        \item $y(x)$ --- продолжение любого решения ЗК $(\ast)$ по определению
+        \item $y(x)$ --- единственное непродолжаемое решение. Действительно, если бы существовало ещё какое то непродолжаемое решение ЗК $(\ast)$, то его область определения входила бы в $D(y)$ по определению $D(y)$ и множества $Y$
+    \end{enumerate}
+\end{proof}
+
+\begin{theorem}[О продолжении решения до границ компакта]
+    Пусть выполнены условия $\teor$, а $y(x)$ --- непродолжаемое решение задачи Коши $(\ast)$. Тогда для любого компакта $C \subset G$ существует отрезок $K \subset D(y)$ такой, что
+    \[(x, y(x)) \in G \setminus C \quad \forall x \in D(y) \setminus K\]
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.69\linewidth]{продолжение до границ компакта.jpg}
+\end{figure}
+
+\begin{lemma}[Гронуолла-Беллмана]
+    Пусть $u \in C(J)$, $J = [t_0, \beta)$, и
+    \[\exists a, b \geq 0: \;  0 \leq u(t) \leq a + b \int_{t_0}^t u(s) \,ds \; \; \forall t \in J\]
+    Тогда
+    \[u(t) \leq a e^{b(t - t_0)} \; \; \forall t \in J\]
+\end{lemma}
+
+\begin{consequence}
+    Пусть $u \in C(I)$, $I = (\alpha, \beta)$, и 
+    \[\exists t_0 \in I, \; \exists a, b \geq 0: \; 0 \leq u(t) \leq a + b \left\lvert \int_{t_0}^t u(s) \, ds\right\rvert \; \; \forall t \in I\]
+    Тогда 
+    \[u(t) \leq a e^{b\left\lvert t - t_0 \right\rvert} \; \; \forall t \in I\]
+\end{consequence}
+
+\section{Теорема о продолжении решений для линейных дифференциальных уравнений с переменными коэффициентами}
+
+Рассматриваем системы линейных дифференциальных уравнений с переменными коэффициентами:
+
+\[\dot{x} = A(t)x + F(t), \text{ где } t \in I \subset \mathbb{R} \text{ --- интервал},\]
+\[A(t) \in \mathcal{M}_n(\mathbb{R}) \; \; \forall t \in I,\]
+\[F \colon I \to \mathbb{R}^n,\]
+\[A(t) = \left(a_{ij}(t)\right)_{i, j = 1}^n,\]
+\begin{equation*}
+    F(t) = 
+    \begin{pmatrix}
+        F_1(t) & \ldots & F_n(t)
+    \end{pmatrix}^T
+\end{equation*}
+
+\begin{theorem}
+    Пусть $a_{ij}, F_s \in C(I) \; \; \forall i, j, s \in \{1, \ldots, n\}$. Тогда $\forall (t_0, x_0) \in I \times \mathbb{R}^n$ существует единственное непродолжаемое решение задачи Коши 
+    \begin{equation} \label{eq:1}
+        \begin{cases}
+            \dot{x} = A(t)x + F(t) \\
+            x(t_0) = x_0
+        \end{cases},
+    \end{equation}
+    которое определено на \textbf{всём интервале} $I$.
+\end{theorem}
+
+\begin{proof}
+    Пусть $f(t, x) = A(t)x + F(t)$. Тогда очевидно, что 
+    \begin{enumerate}
+        \item $f \in C(I \times \mathbb{R}^n)$
+        \item $f \in \Lip_x^{\loc}(I \times \mathbb{R}^n)$, так как 
+        \[\left\lvert f(t, x_1) - f(t, x_2) \right\rvert = \left\lvert A(t) (x_1 - x_2) \right\rvert \leq \left\lVert A(t) \right\rVert \cdot \left\lvert x_1 - x_2 \right\rvert \leq L \left\lvert x_1 - x_2 \right\rvert,\]
+        \[L = \max_{t \in \Delta} \left\lVert A(t) \right\rVert, \; \; \Delta \subset I \text{ --- отрезок}, \; \; t_0 \in \Delta\]
+        \[\implies\]
+        \[f \in \Lip_x(\Delta \times \mathbb{R}^n)\]
+    \end{enumerate}
+    Следовательно, по теореме \ref{th:1.1} существует единственное непродолжаемое решение задачи Коши (\ref{eq:1}). \\
+    Покажем, что это решение определено на всём интервале $I = (\alpha, \beta)$. \\
+    Пусть $x(t)$ --- непродолжаемое решение задачи Коши (\ref{eq:1}). От противного предположим, что оно определено не при всех $t \in [t_0, \beta)$, а только при $t \in J = [t_0, \beta'), \; \; \beta' < \beta$. \\
+    Тогда, согласно лемме $2.1$ из предыдущей лекции, задача Коши (\ref{eq:1}) эквивалентна
+    \[x(t) = x_0 + \int_{t_0}^t \left(A(s)x(s) + F(s)\right) \, ds \quad \forall t \in J\]
+    Рассмотрим $u(t) = \left\lvert x(t) \right\rvert \; \; \forall t \in J$. Тогда понятно, что $u(t) \geq 0 \; \; \forall t \in J$, а также
+    \[u(t) \leq [\text{неравенство треугольника}] \leq \left\lvert x_0 \right\rvert + \int_{t_0}^t \left(\left\lVert A(s) \right\rVert \cdot u(s) + \left\lvert F(s) \right\rvert \right) \, ds \leq\]
+    \[\leq a + b \int_{t_0}^t u(s) \, ds \quad \forall t \in J,\]
+    \[a = \left\lvert x_0 \right\rvert + \int_{t_0}^{\beta'} \left\lvert F(s) \right\rvert \, ds, \quad b = \max_{t_0 \leq s \leq \beta'} \left\lVert A(s) \right\rVert \]
+    Следовательно, в силу $u \in C(J)$ по лемме Гронуолла-Беллмана
+    \[u(t) \leq a e^{b(t - t_0)} \quad \forall t \in J \implies u(t) \leq a e^{b(\beta' - t_0)}\]
+    Тогда график 
+    \[\Gamma = \{(t, x(t)) \; | \; t \in J\} \subset C, \text{ где } C = [t_0, \beta'] \times \left\{x \in \mathbb{R}^n \; \Big| \; \left\lvert x \right\rvert \leq a e^{b(\beta' - t_0)} \right\} \text{ --- компакт}\]
+    Но по теореме о продолжении решения до границ компакта у нас существует отрезок 
+    \[K = [t_1, t_2] \subset D(x)\] 
+    такой, что 
+    \[(t, x(t)) \not \in C \quad \forall t \in D(x) \setminus K\]
+    Следовательно, в силу $t_2 < \beta'$ для всякого $t \in (\max\{t_0, t_2\}, \beta')$ одновременно должно выполняться 
+    \[(t, x(t)) \in C \quad \text{ и } \quad (t, x(t)) \not \in C\]
+    Получаем противоречие, а значит $\beta' = \beta$. \\
+    Проделав аналогичные рассуждения для $(\alpha', t_0]$, $\alpha' > \alpha$, но используя вместо леммы Гронуолла-Беллмана следствие из неё, получаем также, что $\alpha' = \alpha$. \\
+    Таким образом, теорема доказана.
+\end{proof}
+
+\section{Линейные дифференциальные уравнения с переменными коэффициентами}
+
+Рассматриваем уравнения вида:
+\begin{equation} \label{eq:2}
+    y^{(n)} + a_1(t)y^{(n - 1)} + \ldots + a_n(t)y = f(t),
+\end{equation}
+\[t \in I \subset \mathbb{R} \text{ --- интервал}\]
+\[f \colon I \to \mathbb{R},\]
+\[a_i \colon I \to \mathbb{R}, \; \; i = 1, \ldots, n\]
+
+\begin{remark} \label{rem:3.1}
+    Уравнение (\ref{eq:2}) можно переписать в виде $\dot{x} = A(t)x + F(t)$.
+\end{remark}
+
+\begin{proof}
+    Определим
+    \[x_1(t) = y(t), \; x_2(t) = \dot{x}_1(t), \; \ldots, \; x_n(t) = \dot{x}_{n - 1}(t)\]
+    Следовательно, получаем систему
+    \begin{equation*}
+        \begin{cases}
+            \dot{x}_1 = x_2 \\
+            \dot{x}_2 = x_3 \\
+            \ldots \\
+            \dot{x}_{n - 1} = x_n \\
+            \dot{x}_n = -a_n x_1 - a_{n - 1} x_2 - \ldots - a_1 x_n + f(t)
+        \end{cases}
+    \end{equation*}
+    Для полного экстаза выпишем явно, чему равны $A(t)$ и $F(t)$:
+    \begin{equation*}
+        A(t) = 
+        \begin{pmatrix}
+            0 & 1 & 0 & 0 & \ldots & 0 \\
+            0 & 0 & 1 & 0 & \ldots & 0 \\
+            \vdots & \vdots & \vdots & \vdots & \vdots & \vdots \\
+            0 & 0 & 0 & 0 & \ldots & 1 \\
+            -a_n & -a_{n - 1} & -a_{n - 2} & -a_{n - 3} & \ldots & -a_1
+        \end{pmatrix},
+        \quad \quad
+        F(t) = 
+        \begin{pmatrix}
+            0 \\
+            0 \\
+            \vdots \\
+            0 \\
+            f(t)
+        \end{pmatrix}
+    \end{equation*}
+\end{proof}
+
+\begin{theorem}
+    Пусть $f, a_k \in C(I)$, $k = 1, \ldots, n$, $I \subset \mathbb{R}$ --- интервал. Тогда для любой точки $(t_0, y_0, y'_0, \ldots, y^{(n - 1)}_0) \in I \times \mathbb{R}^n$ существует единственное непродолжаемое решение задачи Коши 
+    \begin{equation*}
+        \begin{cases}
+            y^{(n)} + a_1(t)y^{(n - 1)} + \ldots + a_n(t)y = f(t) \\
+            y(t_0) = y_0 \\
+            \ldots \\
+            y^{(n - 1)}(t_0) = y^{(n - 1)}_0
+        \end{cases},
+    \end{equation*}
+    которое определено на всём интервале $I$.
+\end{theorem}
+
+\begin{proof}
+    Тривиальное следствие теоремы о продолжении решений и замечания \ref{rem:3.1}.
+\end{proof}
+
+\end{document}
