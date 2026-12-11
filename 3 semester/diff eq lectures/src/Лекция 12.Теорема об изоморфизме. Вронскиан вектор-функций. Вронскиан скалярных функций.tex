@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \input{packages.tex}
-\newtheorem{fact}[theorem]{Факт}
+\newtheorem{fact}{Факт}[section]
 
 \newcommand{\lectureNumber}{12}
 \newcommand{\lectureTitle}{Теорема об изоморфизме. Вронскиан вектор-функций. Вронскиан скалярных функций.}
@@ -48,38 +48,42 @@
 
 \pagenumbering{arabic}
 
-\section{А помните...}
-Напомним, что мы рассматриваем однородные линейные уравнения с переменными коэффициентами
-\begin{equation}
-   \dot{x}= A(t)x, A(t)\in \mathrm{MAT}_{n\times n} (\mathbb{R}), t\in I \subset \mathbb{R} \text{ --- интервал}, A(t) = (a_{ij}(t))_{i,j=1}^n, a_{ij} \in C(I)  
-   \label{eq:1}
+\section{Линейные дифференциальные уравнения с переменными коэффициентами}
+Рассматриваем уравнения вида:
+\begin{equation} \label{eq:1}
+   \dot{x}= A(t)x,  
 \end{equation}
- 
+\[A(t)\in \mathcal{M}_{n} (\mathbb{R}),\]
+\[t\in I \subset \mathbb{R} \text{ --- интервал},\]
+\[A(t) = (a_{ij}(t))_{i,j=1}^n, \; \; a_{ij} \in C(I)\]
+Пусть $\mathcal{L}$ --- множество всех решений уравнения \eqref{eq:1}, определённых на всём интервале $I$. Несложно видеть, что $\mathcal{L}$ --- линейное пространство.
 
-\begin{remark}
-      Пусть $\mathcal{L}$ --- множество всех решений уравнения \eqref{eq:1}. Заметим, что $\mathcal{L}$ --- линейное пространство. 
-\end{remark}
-
-\begin{theorem}
-    (об изоморфизме) Пусть $t_0\in I$ --- фиксированное. Тогда 
-    \[ \varphi_{t_0}: \mathcal{L} \to \mathbb{R}^n, x(t)\to x(t_0)=\varphi_{t_0} x(t) \text{ является изоморфизмом.} \]
+\begin{theorem}[Об изоморфизме] 
+    Пусть $t_0\in I$ --- фиксированно. Тогда отображение $\varphi_{t_0} \colon \mathcal{L} \to \mathbb{R}^n$ такое, что
+    \[x(t) \longmapsto x(t_0) = \varphi_{t_0}(x),\]
+    является \textbf{изоморфизмом}.
 \end{theorem}
 
 \begin{proof}
-    $\forall a\in \mathbb{R}^n \ \exists! \  x(t)$ --- решение \eqref{eq:1} т.ч. $x(t_0)=a$, так как система
-    $ \begin{cases}
-        \dot{x} = A(t)x\\
-        x(t_0)=a
-    \end{cases} $
-    имеет единственное решение $\Rightarrow \varphi_{t_0}$ --- биекция. \\
-    Теперь докажем, что $\varphi_{t_0}$ --- гомоморфизм линейных пространств $\mathcal{L}$ и $\mathbb{R}^n$. 
-    Возьмём функцию и посмотрим образ этой функции под действием $\varphi_{t_0}: \varphi_{t_0} (\lambda x(t)) = \lambda x(t_0) = \lambda \varphi_{t_0} (x(t)) $. \\ 
-    Теперь, если возьмём два решения уравнения \eqref{eq:1}, то получим следующее:
-    \[ \varphi_{t_0} (x_1(t)+x_2(t)) = x_1(t_0) + x_2(t_0) = \varphi_{t_0} (x_1(t)) + \varphi_{t_0}(x_2(t)) \] 
+    Заметим, что
+    \[\forall a \in \mathbb{R}^n \; \; \exists! x \in \mathcal{L}: x(t_0) = a\]
+    Действительно, по теореме о продолжении решения у задачи Коши
+    \begin{equation*}
+        \begin{cases}
+            \dot{x} = A(t)x \\
+            x(t_0)=a
+        \end{cases}
+    \end{equation*}
+    существует единственное непродолжаемое решение, которое определено на всём $I$. Следовательно, отображение $\varphi_{t_0}$ является биекцией $\mathcal{L}$ и $\mathbb{R}^n$. \\
+    Теперь докажем, что $\varphi_{t_0}$ --- гомоморфизм линейных пространств $\mathcal{L}$ и $\mathbb{R}^n$. \\
+    Пусть $x \in \mathcal{L}$, $\lambda \in \mathbb{R}$. Тогда 
+    \[\varphi_{t_0} (\lambda x) = \lambda x(t_0) = \lambda \varphi_{t_0} (x)\]
+    Пусть $x_1, x_2 \in \mathcal{L}$. Тогда
+    \[ \varphi_{t_0} (x_1+x_2) = x_1(t_0) + x_2(t_0) = \varphi_{t_0} (x_1) + \varphi_{t_0}(x_2) \] 
 \end{proof}
 
 \begin{consequence}
-    \[ dim\, \mathcal{L} = n \] 
+    \[ \dim \mathcal{L} = n \] 
 \end{consequence}
 
 \begin{definition}
@@ -87,18 +91,19 @@
 \end{definition}
 
 \begin{consequence}
-    ФСР уравнения \eqref{eq:1} существует, причём $\forall$ решение уравнения \eqref{eq:1} является линейной комбинацией вектор-функций, образующих ФСР уравнения \eqref{eq:1}. 
+    ФСР уравнения \eqref{eq:1} существует, причём любое решение уравнения \eqref{eq:1} является линейной комбинацией вектор-функций, образующих ФСР уравнения \eqref{eq:1}. 
 \end{consequence}
 
 \begin{proof}
-    Пусть $e_1, \ldots e_n$ --- базис в $\mathbb{R}^n$, а $ x_1(t) = \varphi_{t_0}^{-1}(e_1), \ldots, x_n(t) = \varphi_{t_0}^{-1} (e_n) $.\\
-    Тогда $x_1(t), \ldots x_n(t)$ --- базис в $\mathcal{L}$. 
+    Пусть $e_1, \ldots e_n$ --- базис в $\mathbb{R}^n$. Пусть 
+    \[x_1 = \varphi_{t_0}^{-1}(e_1), \; \ldots, \; x_n = \varphi_{t_0}^{-1} (e_n)\]
+    Тогда $x_1, \ldots x_n$ --- базис в $\mathcal{L}$. 
 \end{proof}
 
 
 \section{Вронскиан вектор-функций}
 
-Пусть $I\subset \mathbb{R}$ --- интервал, $\mathcal{F} = \{f: I\to \mathbb{R}^n , f\in C(I)$ \}.
+Пусть $I\subset \mathbb{R}$ --- интервал, $\mathcal{F} = \{f: I\to \mathbb{R}^n , f\in C(I) \}$.
 
 \begin{definition}
     Пусть $f_1, \ldots, f_n \in \mathcal{F}$. Тогда вронскианом набора вектор-функций $f_1, \ldots, f_n$ называется
@@ -299,8 +304,7 @@
         y_k(t)\\
         y_k'(t)\\
         \vdots\\
-        y_k^{(n-1)}(t) 
-        
+        y_k^{(n-1)}(t)
     \end{pmatrix}\] 
 \end{remark}
 
