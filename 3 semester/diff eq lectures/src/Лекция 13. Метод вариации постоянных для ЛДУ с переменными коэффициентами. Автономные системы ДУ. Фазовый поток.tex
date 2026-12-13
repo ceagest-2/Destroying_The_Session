@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+
+\newcommand{\lectureNumber}{13}
+\newcommand{\lectureTitle}{Метод вариации постоянных для линейных дифференциальных уравнений с переменными коэффициентами. Автономные системы дифференциальных уравнений. Фазовый поток векторного поля}
+\newcommand{\courseName}{Элементы дифференциальных уравнений}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\teor}{\mathrm{\text{Теор.}}^{\ast}}
+\DeclareMathOperator{\id}{id}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Если долго всматриваться в бездну, бездна начнет всматриваться в тебя}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Саулин Сергей Михайлович \par}
+    {\large Автор: \href{https://t.me/ceagest}{Юра} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Как решать линейные дифференциальные уравнения с переменными коэффициентами}
+
+Вначале рассмотрим однородные:
+\begin{equation} \label{eq:1}
+    a_0 y^{(n)} + a_1 y^{(n - 1)} + \ldots + a_n y = 0,
+\end{equation}
+\[t \in I \subset \mathbb{R} \text{ --- интервал},\]
+\[a_0(t) \neq 0 \; \; \forall t \in I,\]
+\[a_1, \ldots, a_n \in C(I)\]
+Посмотрим на пару наблюдений, которые помогают найти решения нашего красавчика:
+\begin{enumerate}
+\item Пусть $y_0(t)$ --- решение уравнения \eqref{eq:1}. Тогда можно понизить порядок уравнения \eqref{eq:1}, выполнив замену 
+\[y(t) = y_0(t) w(t)\]
+После подстановки вместо $y(t)$ этого выражения, получится уравнение на $w$, и так окажется, что коэффициент перед производной нулевого порядка будет нулевым. Тогда, положив $z = \dot{w}$, получаем уравнение на $z$, порядок которого на $1$ меньше порядка исходного уравнения \eqref{eq:1}:
+\[b_0 z^{(n - 1)} + b_1 z^{(b - 2)} + \ldots + b_{n - 1} z = 0\]
+Здесь коэффициенты $b_0, \ldots, b_{n - 1}$ зависят от $a_0, \ldots, a_n, y_0$.
+\item Если $n = 2$, а $y_0(t)$ --- решение уравнения \eqref{eq:1}, то второе решение можно несложно найти, вспомнив про теорему Лиувилля-Остроградского:
+\begin{equation*}
+    \begin{vmatrix}
+        y_0 & y \\
+        y'_0 & y'
+    \end{vmatrix}
+    = C e^{- \int_{t_0}^t \frac{a_1(s)}{a_0(s)} \, ds}
+\end{equation*}
+Константу $C$ здесь обычно берут, как по кайфу, что то в духе $1$ или $-1$. Но вот брать $C = 0$ бессмысленно, так как второе решение тогда точно будет линейно зависимым с $y_0$.
+\end{enumerate}
+
+\subsection{Строение решений неоднородного уравнения}
+Рассматриваем уравнения вида:
+
+\begin{equation} \label{eq:2}
+    a_0 y^{(n)} + a_1 y^{(n - 1)} + \ldots + a_n y = f,
+\end{equation}
+\[t \in I \subset \mathbb{R} \text{ --- интервал},\]
+\[a_0(t) \neq 0 \; \; \forall t \in I\]
+
+\begin{remark}
+    Множество решений \eqref{eq:2} --- аффинное пространство. Любое решение \eqref{eq:2} есть сумма общего решения соответствующего однородного и частного решения \eqref{eq:2}.
+\end{remark}
+
+\begin{proof}
+    Доказательство полностью аналогично случаю с постоянными коэффициентами.
+\end{proof}
+
+\begin{theorem}
+    Пусть $\; a_0, a_1, \ldots, a_n, f \in C(I)$. Пусть $y_1, \ldots, y_n$ --- ФСР соответствующего однородного уравнения для \eqref{eq:2}. Пусть
+    \[y(t) = \sum_{k = 1}^n c_k(t) y_k(t),\]
+    где функции $c_k$ удовлетворяют системе:
+    \begin{equation*}
+        \begin{cases}
+            \sum_{k = 1}^n c'_k(t) y_k(t) = 0 \\
+            \ldots \\
+            \sum_{k = 1}^n c'_k(t) y_k^{(n - 2)}(t) = 0 \\
+            \sum_{k = 1}^n c'_k(t) y_k^{(n - 1)}(t) = \frac{f(t)}{a_0(t)}
+        \end{cases}
+    \end{equation*}
+    Тогда $y(t)$ --- решение уравнения \eqref{eq:2}.
+\end{theorem}
+
+\begin{proof}
+    Доказательство дословно переносится со случая постоянных коэффициентов.
+\end{proof}
+
+\subsection{Метод вариации постоянных для систем}
+Переходим к системам:
+
+\begin{equation*} \label{eq:star} \tag{$\star$}
+    \dot{x} = A(t)x + b(t),
+\end{equation*}
+\[t \in I \subset \mathbb{R} \text{ --- интервал},\]
+\[A(t) \in \mathcal{M}_n(\mathbb{R}) \; \; \forall t \in I,\]
+\[A(t) = \left(a_{ij}(t)\right)_{i, j = 1}^n,\]
+\[b \colon I \to \mathbb{R}^n\]
+
+\begin{remark}
+    Множество решений \eqref{eq:star} --- аффинное пространство. Любое решение \eqref{eq:star} есть сумма общего решения соответствующего однородного и частного решения \eqref{eq:star}.
+\end{remark}
+
+\begin{proof}
+    Доказательство полностью аналогично случаю с постоянными коэффициентами.
+\end{proof}
+
+
+\begin{theorem}
+    Пусть $a_{ij}, b_k \in C(I)$, $i, j, k \in \{1, \ldots, n\}$. Пусть $x_1(t), \ldots, x_n(t)$ --- ФСР уравнения $\dot{x} = A(t)x$. Тогда произвольное решения уравнения \eqref{eq:star} имеет вид 
+    \[x(t) = \Phi(t) c_0 + \Phi(t) \int_{t_0}^t \Phi^{-1}(s) b(s) \, ds,\]
+    где $t_0, t \in I$, $c_0 \in \mathbb{R}^n$, $\Phi(t) = 
+    \begin{pmatrix}
+        x_1(t) & \ldots & x_n(t)
+    \end{pmatrix}
+    $ --- ФМР уравнения $\dot{x} = A(t)x$.
+\end{theorem}
+
+\begin{proof}
+    Доказательство дословно переносится со случая постоянных коэффициентов.
+\end{proof}
+
+\section{Автономные системы дифференциальных уравнений}
+Мы с вами уже доросли до рассмотрения вот таких систем дифференциальных уравнений, называемых \textbf{автономными}:
+\begin{equation} \label{eq:3}
+    \dot{x} = v(x), \; \; v \in C^1(D)
+\end{equation}
+\[x \in D \subset \mathbb{R}^n \text{ --- область}\]
+Отображение $v \in C^1(D, \mathbb{R}^n)$ именуется \textbf{автономным векторным полем}. На самом деле, для нас никакого тайного смысла не стоит за этим страшным названием: \textbf{векторным полем} на области $D \subset \mathbb{R}^n$ мы называем просто отображение $v \colon D \to \mathbb{R}^n$, а автономность говорит лишь о том, что отображение $v$ явным образом не зависит от независимой переменной $t$. \\ 
+А вот $C^1$ гладкость от $v$ мы требуем для того, чтобы для уравнения \eqref{eq:3} была выполнена теорема существования и единственности решения задачи Коши (в качестве упражнения, если ещё не знали об этом факте, докажите, что, если правая часть $f$ уравнения $y' = f(x, y)$ является $C^1$ гладкой на области $G$, то она непрерывна и локально липшицева по $y$ в области $G$).
+
+\begin{remark}
+    Любое дифференциальное уравнение можно "свести" \, к автономному.
+\end{remark}
+
+\begin{proof}
+    Пусть жило-было у нас дифференциальное уравнение $\dot{x} = u(x, t)$, которое, как легко видеть, не является автономным. Введём новые обозначения:
+    \[\widetilde{x}_1 = x_1, \; \ldots, \; \widetilde{x}_n = x_n, \; \widetilde{x}_{n + 1} = t \implies \widetilde{x} = 
+    \begin{pmatrix}
+        x_1 & \ldots & x_n & t
+    \end{pmatrix}^T
+    \in \mathbb{R}^{n + 1}\]
+    Тогда наше исходное уравнение переписывается в виде 
+    \[\dot{\widetilde{x}} = 
+    \begin{pmatrix}
+        u(\widetilde{x}) \\
+        1
+    \end{pmatrix}
+    =
+    \widetilde{u}(\widetilde{x})
+    \]
+    Итак, от неавтономного дифференциального уравнения $\dot{x} = u(x, t)$ мы перешли к автономному уравнению $\dot{\widetilde{x}} = \widetilde{u}(\widetilde{x})$, повысив размерность на единичку.
+\end{proof}
+
+\begin{definition}
+    Пусть $x(t)$ --- решение уравнения \eqref{eq:3}, а $D(x(\, \cdot \,))$ --- интервал определения этого решения. Тогда
+    \[\{(x(t), t) \; | \; t \in D(x(\, \cdot \,))\} \text{ --- \textbf{интегральная траектория}}\]
+    \[\{x(t) \; | \; t \in D(x(\, \cdot \,))\} \text{ --- \textbf{фазовая траектория}}\]
+    Кроме того, \textbf{фазовым портретом} системы \eqref{eq:3} называется множество всех фазовых траекторий этой системы, а пространства $\mathbb{R}^n$ и $\mathbb{R}^{n + 1}$ называют соответственно \textbf{фазовым пространством} (\textbf{фазовой плоскостью}) и \textbf{расширенным фазовым пространством}.
+\end{definition}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\linewidth]{расширенное фазовое пространство.jpg}
+\end{figure} \leavevmode
+\\
+Кривые, соответствующие интегральным траекториям, наделены естественной ориентацией по возрастанию параметра $t$. Следствием этого является отсутствие петель. Кроме того, так как наше векторное поле $C^1$ гладкое, никакие две различные интегральные траектории не могут иметь общую точку, так как иначе получили бы противоречие с теоремой существования и единственности решения задачи Коши.
+
+\begin{statement} \label{st:2.1}
+    \begin{enumerate}
+        \item Пусть $x(t)$ --- решение \eqref{eq:3}, имеющее область определения $J$. Тогда $\forall c \in \mathbb{R}$ функция $x(t + c)$ --- тоже решение \eqref{eq:3}, причём её областью определения является множество $J - c = \{t \in \mathbb{R} \; | \; t + c \in J\}$.
+        \item Пусть $x_1(t)$ и $x_2(t)$ --- решения \eqref{eq:3}, причём $x_1(t_1) = x_2(t_2)$. Тогда $x_1(t + t_1) = x_2(t + t_2)$ для всех $t \in \mathbb{R}$ таких, что $t + t_1$ и $t + t_2$ не выходят за пределы соответственно областей определения решений $x_1(t)$ и $x_2(t)$.
+    \end{enumerate}
+\end{statement}
+
+\begin{proof}
+    \begin{enumerate}
+        \item $x(t)$ --- решение \eqref{eq:3} тогда и только тогда, когда 
+        \[\frac{d}{dt} x(t) = v(x(t))\]
+        Очевидно, что
+        \[\frac{d}{dt} x(t + c) = v(x(t + c))\]
+        Следовательно, $x(t + c)$ --- тоже решение \eqref{eq:3}.
+        \item Пусть $x_0 = x_1(t_1) = x_2(t_2)$. Тогда функции $x_1(t + t_1)$ и $x_2(t + t_2)$ --- решения задачи Коши 
+        \begin{equation*}
+            \begin{cases}
+                \dot{x} = v(x) \\
+                x(0) = x_0
+            \end{cases}
+        \end{equation*}
+        Следовательно, по теореме существования и единственности решения задачи Коши в целом, $x_1(t + t_1) = x_2(t + t_2)$ для всех $t \in \mathbb{R}$, для которых $t + t_1$ и $t + t_2$ лежат в пересечении областей определения решений $x_1(t)$ и $x_2(t)$.
+    \end{enumerate}
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\linewidth]{совпадение фазовых траекторий.jpg}
+\end{figure}
+
+\subsection{Типы фазовых траекторий}
+
+Пусть $N_v(D)$ --- все непродолжаемые решения уравнения \eqref{eq:3}.
+
+\begin{definition}
+    Пусть $x \in N_v(D)$. Фазовая траектория называется
+    \begin{enumerate}
+        \item \textbf{Неподвижной точкой} (\textbf{точкой покоя}, \textbf{положением равновесия}, \textbf{особой точкой}), если 
+        \[\exists x_0 \in D: \; \;  x(t) = x_0 \quad \forall t \in D(x(\, \cdot \,))\]
+        \item \textbf{Периодическим решением}, если $\exists T > 0$:
+        \[x(t + T) = x(t) \quad \forall t\]
+        \[x(t + s) \neq x(t), \; \; s \in (0, T)\]
+        \item \textbf{Незамкнутой фазовой траекторией}, если
+        \[x(t + s) \neq x(t) \quad \forall t, s\]
+    \end{enumerate}
+\end{definition}
+
+\begin{theorem}
+    Если $v \in C^1(D)$, то фазовая траектория любого решения $x \in N_v(D)$ может быть только одного из этих $3$-ёх типов.
+\end{theorem}
+
+\begin{remark}
+    Если $v(x_0) = 0$, то есть $x = x_0$ --- особая точка векторного поля $v$, то $x(t) \equiv x_0$ --- решение \eqref{eq:3}. 
+\end{remark}
+
+\begin{proof}
+    \[\frac{d}{dt} x(t) = \frac{d}{dt} x_0 = 0 = v(x_0) = v(x(t))\]
+\end{proof}
+
+\begin{definition}
+    Пусть $U, V \subset \mathbb{R}^n$ --- области. Отображение $\varphi \colon U \to V$ называется \textbf{диффеоморфизмом} $U$ на $V$, если 
+    \begin{enumerate}
+        \item $\varphi \in C^1(U, V)$
+        \item $\exists \varphi^{-1} \colon V \to U$
+        \item $\varphi^{-1} \in C^1(V, U)$
+    \end{enumerate}
+\end{definition} \leavevmode
+\\
+Пусть $\varphi \colon U \to V$ --- диффеоморфизм. Пусть $x(t)$ --- решение $\dot{x} = v(x)$, а $y(t) = \varphi(x(t))$.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{замена координат.jpg}
+\end{figure} \leavevmode
+\\
+Мы хотим понять, как преобразуется наше дифференциальное уравнение $\dot{x} = v(x)$ при замене координат, соответствующей действию некоторого диффеоморфизма.
+\[\frac{d}{dt} y(t) = d \varphi \Big|_{x(t)} \dot{x}(t) = d \varphi \Big|_{x(t)} v(x(t)) = d \varphi \Big|_{\varphi^{-1}(y(t))} v \Big|_{\varphi^{-1}(y(t))}\]
+Следовательно, 
+\[\dot{y} = u(y), \quad u = d \varphi \Big|_{\varphi^{-1}(y)} v(\varphi^{-1}(y))\]
+Внимательный читатель, несомненно, уже заметил, что здесь мы не умножаем дифференциал на отображение $v(\varphi^{-1}(y))$, а именно \textit{действуем} дифференциалом на отображение $v(\varphi^{-1}(y))$, то есть записана, по сути, композиция отображений.
+
+\begin{theorem}
+    Пусть $v \in C^1(D)$, $x_0 \in D$ --- неособая точка векторного поля $v$, то есть $v(x_0) \neq 0$. Тогда существуют области $U, V \subset \mathbb{R}^n$, $x_0 \in U$, $x_0 \in V$, $U \subset D$, и существует диффеоморфизм $\varphi \colon U \to V$, такие, что $\varphi(x_0) = x_0$, и в координатах $y = \varphi(x)$ уравнение $\dot{x} = v(x)$ имеет вид
+    \[\dot{y} = 
+    \begin{pmatrix}
+        0 \\
+        0 \\
+        \vdots \\
+        0 \\
+        1
+    \end{pmatrix}
+    \]
+\end{theorem}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{выпрямляющий диффеоморфизм.jpg}
+\end{figure}
+
+\section{Фазовый поток векторного поля}
+
+\begin{definition}
+    Пусть $v \in C^1(D)$. Говорят, что векторное поле $v$ --- \textbf{полное}, если любое непродолжаемое решение уравнения $\dot{x} = v(x)$ определено на всём $\mathbb{R}$.
+\end{definition}
+
+\begin{definition}
+    Пусть векторное поле $v \in C^1(D)$ --- полное. Семейство отображений 
+    \[\{g^t \colon D \to D \; | \; t \in \mathbb{R}\}\] 
+    называется \textbf{фазовым потоком} векторного поля $v$, если для каждого фиксированного $t \in \mathbb{R}$ отображение $g^t$ таково, что
+    \[D \ni x_0 \longmapsto g^t(x_0) = x(t),\]
+    где $x$ --- непродолжаемое решение задачи Коши 
+    \begin{equation*}
+        \begin{cases}
+            \dot{x} = v(x) \\
+            x(0) = x_0
+        \end{cases}
+    \end{equation*}
+\end{definition}
+
+\paragraph{Свойства фазового потока.}
+Здесь всюду считаем, что зафиксировано некоторое полное векторное поле $v \in C^1(D)$, $D \subset \mathbb{R}^n$ --- область, а также некоторый фазовый поток $g^t$ этого векторного поля $v$.
+\begin{enumerate}
+    \item $g^0 = \id_{D}$, то есть $g^0(x) = x \; \; \forall x \in D$.
+    \begin{proof}
+        При сдвиге решения соответствующей задачи Коши на время $0$, мы попадём в ту же самую точку, от которой брали $g^0$.
+    \end{proof}
+    \item $g^s \circ g^t = g^{t + s} \quad \forall t, s \in \mathbb{R}$
+    \begin{proof}
+        Фиксируем произвольно $t, s \in \mathbb{R}$, а также некоторое $x_0 \in D$. Тогда $g^t(x_0) = x_1(t)$, где $x_1$ --- непродолжаемое решение задачи Коши 
+         \begin{equation} \label{cochy:4}
+            \begin{cases}
+                \dot{x} = v(x) \\
+                x(0) = x_0
+            \end{cases}
+        \end{equation}
+        В свою очередь, $g^s(g^t(x_0)) = g^s(x_1(t)) = x_2(s)$, где $x_2$ --- непродолжаемое решение задачи Коши 
+        \begin{equation} \label{cochy:5}
+            \begin{cases}
+                \dot{x} = v(x) \\
+                x(0) = x_1(t)
+            \end{cases}
+        \end{equation}
+        Наконец, $g^{t + s}(x_0) = x_3(t + s)$, где $x_3$ --- непродолжаемое решение задачи Коши 
+         \begin{equation*}
+            \begin{cases}
+                \dot{x} = v(x) \\
+                x(0) = x_0
+            \end{cases}
+        \end{equation*}
+        Но по теореме о продолжении решений у задачи Коши \eqref{cochy:4} существует единственное непродолжаемое решение, определённое на всём $\mathbb{R}$. Следовательно, $x_3 \equiv x_1$ на $\mathbb{R}$. В частности, $x_3(t + s) = x_1(t + s)$. \\
+        Кроме того, так как $x_2$ --- решение задачи Коши \eqref{cochy:5}, то $x_2(0) = x_1(t)$. Но тогда по утверждению \ref{st:2.1} немедленно получаем, что $x_2(p + 0) = x_1(p + t)$ для любого $p \in \mathbb{R}$. В частности, при $p = s$, имеем $x_2(s) = x_1(t + s)$. Итак,
+        \[g^s \circ g^t (x_0) = x_2(s) = x_1(t + s) = x_3(t + s) = g^{t + s} (x_0)\]
+    \end{proof}
+    \item $\left(g^t\right)^{-1} = g^{-t} \quad \forall t \in \mathbb{R}$
+    \begin{proof}
+        Лёгкое следствие первых двух свойств.
+    \end{proof}
+\end{enumerate}
+
+\begin{remark}
+    Из вышеописанных свойств следует, что $\{g^t\}_{t \in \mathbb{R}}$ --- однопараметрическая группа диффеоморфизмов области $D$ на себя.
+\end{remark}
+
+\end{document}
