@@ -117,8 +117,8 @@
     \[\lambda_{2k-1} = \alpha_k + i \cdot \beta_k, \ \lambda_{2k} = \alpha_k - i \cdot \beta_k, \quad k = 1, 2, \dots, m\]
     \[v_{2k-1} = \xi_k + i \cdot \eta_k, \ v_{2k} = \xi_k - i \cdot \eta_k, \ \xi_k, \eta_k \in \mathbb{R}^n, \quad k = 1, 2, \dots, m\]
     \[v_{2m+1}, \dots, v_n \in \mathbb{R}^n, \quad \lambda_{2m+1}, \dots, \lambda_n \in \mathbb{R}\]
-    Тогда общее \underline{вещественное} решение уравнения (\ref{eq:1}) имеет вид \[x(t) = \sum_{k=1}^{m} e^{\alpha_k t} \left( a_k \cdot 
-    \Real\left(v_k \cdot e^{\lambda_k t}\right) + b_k \cdot \Imm \left(v_k \cdot e^{\lambda_k t}\right) \right) + \sum_{k = 2m+1}^{n}
+    Тогда общее \underline{вещественное} решение уравнения (\ref{eq:1}) имеет вид \[x(t) = \sum_{k=1}^{m} \left( a_k \cdot 
+    \Real\left(v_{2k - 1} \cdot e^{\lambda_{2k - 1} t}\right) + b_k \cdot \Imm \left(v_{2k - 1} \cdot e^{\lambda_{2k - 1} t}\right) \right) + \sum_{k = 2m+1}^{n}
     c_k \cdot v_k \cdot e^{\lambda_k t} =\]
     \[= \sum_{k=1}^{m} e^{\alpha_k t} \left(a_k \left(\xi_k \cdot \cos(\beta_k t) - \eta_k \cdot \sin (\beta_k t)\right) + b_k \left(\eta_k \cdot 
     \cos(\beta_k t) + \xi_k \cdot \sin(\beta_k t)\right)\right) + \sum_{k = 2m+1}^{n} c_k \cdot v_k \cdot e^{\lambda_k t}\]
