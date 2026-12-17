@@ -84,7 +84,7 @@
     Но с другой стороны, подставим эту же вектор-функцию $x(t) = \Phi(t)c(t)$ в правую часть уравнения \eqref{eq:1} и получим:
     \[ \dot{x}(t) =  \dot{\Phi}(t)c(t) + \Phi(t)\dot{c}(t) = A\Phi(t)c(t)+ \Phi(t)\dot{c}(t) = A\Phi(t)c(t)+b(t) \Rightarrow  \Phi(t)\dot{c}(t) = b(t) \]  
     $\Phi(t)$ --- обратимая матрица, а значит получим:  
-    \[ \dot{c}(t) = \Phi^{-1}(t)b(t) \Rightarrow c(t) = c_0 + \int_{t_0}^{t} \Phi^{-1}(s) b(s)\, dt \Rightarrow x(t) = \Phi(t)c_0 + \Phi(t) \int_{t_0}^{t} \Phi^{-1}(s)b(s)\, ds \] 
+    \[ \dot{c}(t) = \Phi^{-1}(t)b(t) \Rightarrow c(t) = c_0 + \int_{t_0}^{t} \Phi^{-1}(s) b(s)\, ds \Rightarrow x(t) = \Phi(t)c_0 + \Phi(t) \int_{t_0}^{t} \Phi^{-1}(s)b(s)\, ds \] 
 \end{proof}
 
 
