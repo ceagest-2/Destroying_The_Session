@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+\usepackage{dsfont}
+
+\DeclareMathOperator{\cov}{cov}
+
+\newcommand{\lectureNumber}{11}
+\newcommand{\lectureTitle}{Случайные величины. Математическое ожидание. Интеграл Лебега}
+\newcommand{\courseName}{Теория вероятностей}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Благими намерениями вымощена дорога в ад}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Широков Максим Евгеньевич \par}
+    {\large Автор: \href{https://t.me/ceagest}{Юра} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Случайные величины}
+
+После того, как вероятностное пространство $(\Omega, \mathcal{F}, \mathbb{P})$ построено, в частности, определена вероятность $P(A)$ любого события $A \in \mathcal{F}$ (далее для удобства мы перестаём писать $\mathbb{P}$, заменяя на обычное $P$), определяется условная вероятность
+\[P(A | B) = \frac{P(AB)}{P(B)} \quad \forall A, B \in \mathcal{F}, \; \; P(B) > 0,\]
+и \textbf{вся часть теории вероятностей} в дискретном вероятностном пространстве до случайных величин (формула полной вероятности, формула Байеса и т.д.) переносится на общий случай. \\
+Существенное различие возникает при определении случайной величины в вероятностном пространстве общего вида: если в дискретном ВП случайной величиной была любая функция на $\Omega$, в случае ВП общего вида необходимо ограничить класс функций, которые мы можем называть случайными величинами.
+\begin{definition}[Первое определение $\mathcal{F}$-измеримости]
+    Пусть $(\Omega, \mathcal{F})$ --- измеримое пространство. Функция $\xi \colon \Omega \to \mathbb{R}$ называется \textbf{$\mathcal{F}$-измеримой}, если 
+    \[\forall c \in \mathbb{R} \quad A_{c}^{\xi} \doteqdot \{\omega \in \Omega \; | \; \xi(\omega) \leq c\} \in \mathcal{F}\]
+\end{definition}
+
+\begin{definition}
+    $\mathcal{F}$-измеримые функции и только они являются случайными величинами на вероятностном пространстве $(\Omega, \mathcal{F}, \mathbb{P})$.
+\end{definition}
+
+\begin{example}
+    Пусть $\Omega = [0, 1]$, $\mathcal{F} = \mathcal{F}_{\min} = \{\varnothing, \Omega\}$. Тогда $\mathcal{F}$-измеримыми будут лишь постоянные функции. \\
+    Действительно, если $\xi(\omega) \equiv C$ на $\Omega$, $C \in \mathbb{R}$, то 
+    \[A^{\xi}_c = 
+    \begin{cases}
+        \varnothing, \; \; c < C \\
+        \Omega, \; \; c \geq C
+    \end{cases}
+    \]
+    Тогда по определению $\xi$ является $\mathcal{F}$-измеримой функцией. \\
+    Если же $\xi$ суть непостоянная функция на $\Omega$, то существуют $\omega_1, \omega_2 \in \Omega$ такие, что $\xi(\omega_1) < \xi(\omega_2)$. Рассмотрим 
+    \[C_{\ast} = \frac{\xi(\omega_1) + \xi(\omega_2)}{2}\]
+    Тогда $\omega_1 \in A^{\xi}_{C_{\ast}}$, но $\omega_2 \not \in A^{\xi}_{C_{\ast}}$. Следовательно, $A^{\xi}_{C_{\ast}} \not \in \mathcal{F}$, а значит $\xi$ не является $\mathcal{F}$-измеримой функцией.
+\end{example}
+
+\begin{example}
+    Пусть $\Omega = [0, 1]$, $\mathcal{F} = \sigma(A) = \{\varnothing, \Omega, A, \overline{A}\}$, $A \subset \Omega$, $A \neq \varnothing$, $A \neq \Omega$. Тогда $\mathcal{F}$-измеримыми будут лишь функции вида:
+    \[\xi(\omega) = C_1 \mathds{1}_{A}(\omega) + C_2 \mathds{1}_{\overline{A}}(\omega), \quad C_1, C_2 \in \mathbb{R}\]
+    \begin{center}
+        \begin{tikzpicture}[x=5cm, y=1cm]
+            \def\splitX{0.47}
+            \def\lowY{1.6}
+            \def\highY{2.7}
+
+            \draw[gray] (\splitX,0) -- (\splitX,\highY);
+            \draw[gray] (1,0) -- (1,\highY);
+
+            \draw[->] (-0.04,0) -- (1.08,0);
+            \draw[->] (0,-0.15) -- (0,3.05);
+
+            \draw (-0.015,\lowY) node[left] {$C_1$} -- (0,\lowY);
+            \draw (-0.015,\highY) node[left] {$C_2$} -- (0,\highY);
+
+            \draw[very thick] (0,\lowY) -- (\splitX,\lowY);
+            \draw[very thick] (\splitX,\highY) -- (1,\highY);
+
+            \draw (\splitX,-0.07) -- (\splitX,0.07);
+            \draw (1,-0.07) -- (1,0.07);
+            \node[below=4pt] at (0,0) {\strut$0$};
+            \node[below=4pt] at (1,0) {\strut$1$};
+            \path (0,0) -- node[midway,below=4pt] {\strut$A$} (\splitX,0)
+                        -- node[midway,below=4pt] {\strut$\overline{A}$} (1,0);
+        \end{tikzpicture}
+    \end{center}
+    Действительно, увидим, что если $\xi$ имеет такой вид, то она $\mathcal{F}$-измерима. Для простоты будем считать, что $C_1 < C_2$, так как в ином случае рассуждения аналогичны. Тогда 
+    \[A^{\xi}_c = 
+    \begin{cases}
+        \varnothing, \; \; c < C_1 \\
+        A, \; \; C_1 \leq c < C_2 \\
+        \Omega, \; \; c \geq C_2
+    \end{cases}
+    \]
+    Следовательно, $\xi$ по определению является $\mathcal{F}$-измеримой. \\
+    Обратно, если $\xi$ не имеет такой вид, то, любо в $A$, либо в $\overline{A}$ существуют $\omega_1, \omega_2$ такие, что $\xi(\omega_1) < \xi(\omega_2)$. Теперь, почти дословно повторяя рассуждения из предыдущего примера, получаем, что $\xi$ не является $\mathcal{F}$-измеримой.
+\end{example}
+
+\begin{example}
+    Пусть $\Omega = [0, 1]^2$, $\mathcal{F} = \{C_A^V \; | \; A \subseteq [0, 1]\}$ --- $\sigma$-алгебра вертикальных цилиндров. Напомним, что вертикальным цилиндром с основанием $A \subseteq [0, 1]$ мы называем множество
+    \[C_A^V = \{(x, y) \in [0, 1]^2 \; | \; x \in A, \; y \in [0, 1]\}\]
+    В сущности, любой элементарный исход $\omega \in \Omega$ есть $(x, y) \in [0, 1]^2$, поэтому любая функция $\xi$ на $\Omega$ суть функция двух переменных $\xi = \xi(x, y)$. Утверждается, что $\mathcal{F}$-измеримыми будут лишь функции $\xi$, зависящие только от $x$. \\
+    Действительно, если функция $\xi(\omega) = \xi(x, y) = g(x)$, то
+    \[A^{\xi}_c = \{(x, y) \in [0, 1]^2 \; | \; g(x) \leq c, \; y \in [0, 1]\}\]
+    Ограничение здесь наложено только на $x$, потому множество $A^{\xi}_c$ для любого $c \in \mathbb{R}$ будет являться некоторым вертикальным цилиндром. \\
+    Если же функция $\xi$ зависит не только от $x$, то существуют $x_0, y_1, y_2 \in [0, 1]$, $y_1 \neq y_2$, такие, что $\xi(x_0, y_1) < \xi(x_0, y_2)$. Вновь проводим рассуждения, аналогичные двум вышеописанным примерам, и заключаем, что $\xi$ не является $\mathcal{F}$-измеримой функцией.
+\end{example}
+
+\begin{example}
+    Пусть $\Omega = [0, 1]$, $\mathcal{F} = \mathcal{F}_{\max}$. Тогда $\mathcal{F}$-измеримыми будут являться все функции на $\Omega$.
+\end{example}
+
+\begin{definition}
+    Любая $\mathcal{B}([0, 1])$-измеримая функция называется \textbf{борелевской} (\textbf{измеримой}).
+\end{definition} \leavevmode
+\\
+Помимо приведённого выше определения $\mathcal{F}$-измеримости (которое мы назвали первым), в энциклопедиях и научной литературе приводится следующее определение $\mathcal{F}$-измеримости (которое будем называть вторым).
+\begin{definition}[Второе определение $\mathcal{F}$-измеримости]
+    Пусть $(\Omega, \mathcal{F})$ --- измеримое пространство. Функция $\xi \colon \Omega \to \mathbb{R}$ называется $\mathcal{F}$-измеримой, если
+    \[\forall B \in \mathcal{B}(\mathbb{R}) \quad \xi^{-1}(B) = \{\omega \in \Omega \; | \; \xi(\omega) \in B\} \in \mathcal{F}\]
+\end{definition}
+
+\begin{theorem}[Эквивалентность определений $\mathcal{F}$-измеримости]
+    Первое и второе определения $\mathcal{F}$-измеримости функции $\xi \colon \Omega \to \mathbb{R}$ эквивалентны.
+\end{theorem}
+
+\section{Математическое ожидание. Интеграл Лебега}
+\begin{definition}
+    Математическое ожидание случайной величины $\xi$ на вероятностном пространстве $(\Omega, \mathcal{F}, \mathbb{P})$ определяется как \textbf{интеграл Лебега} $\mathcal{F}$-измеримой функции $\xi(\omega)$ по мере $\mathbb{P}$:
+    \[E(\xi) = \int_{\Omega} \xi(\omega) \mathbb{P}(d \omega)\]
+\end{definition} \leavevmode
+\\
+Построение этого интеграла происходит в три шага.
+\paragraph{Шаг 1: Математическое ожидание простых случайных величин.}
+\begin{definition}
+    Случайная величина называется \textbf{простой}, если множество её значений конечно.
+\end{definition} \leavevmode
+\\
+Пусть простая случайная величина $\xi$ принимает значения $x_1, \ldots, x_m$. Тогда понятно, что она имеет вид
+\[\xi(\omega) = \sum_{k = 1}^m x_k \mathds{1}_{A_k}(\omega), \quad \{A_k\}_{k = 1}^m \text{ --- разбиение множества } \Omega\]
+Математическое ожидание такой случайной величины определяется следующим образом:
+\[E(\xi) = \sum_{k = 1}^m x_k P(A_k)\]
+Нетрудно показать, что $\xi$ является $\mathcal{F}$-измеримой функцией в том и только том случае, когда $A_k \in \mathcal{F}$ для всех $k \in \{1, \ldots, m\}$.
+В связи с этим определение корректно, так как случайная величина по определению является $\mathcal{F}$-измеримой функцией, а значит для всех $A_k$ определено $P(A_k)$.
+\paragraph{Шаг 2: Математическое ожидание неотрицательных случайных величин.}
+Для любой неотрицательной случайной величины $\xi$, то есть такой, для которой $\xi(\omega) \geq 0$ для всех $\omega \in \Omega$, её математическое ожидание определяется следующим образом:
+\[E(\xi) = \sup \{E(\eta) \; | \; \eta \text{ --- простая неотрицательная СВ}, \; \; \eta(\omega) \leq \xi(\omega) \; \forall \omega \in \Omega\} \in [0, +\infty]\]
+\paragraph{Шаг 3: Математическое ожидание случайных величин общего вида.} Любую случайную величину $\xi$ можно представить в виде разности двух неотрицательных случайных величин --- её \textbf{положительной} и \textbf{отрицательной} частей:
+\[\xi = \xi_+ - \xi_-, \quad \xi_+(\omega) = \max\{0, \xi(\omega)\}, \quad \xi_-(\omega) = \max\{0, -\xi(\omega)\}\]
+Математическое ожидание $\xi$ определяется как разность математических ожиданий её частей, при условии, что хотя бы одно из них конечно:
+\[E(\xi) = E(\xi_+) - E(\xi_-)\]
+Интеграл существует, как конечное число или $\pm \infty$, если $\min(E(\xi_+), E(\xi_-)) < + \infty$. \\
+Для того, чтобы это определение было корректно, необходимо заметить, что справедлива следующая лемма:
+\begin{lemma}
+    Если функция $\xi$ на $\Omega$ является $\mathcal{F}$-измеримой, то её положительная часть $\xi_+$ и отрицательная часть $\xi_-$ также являются $\mathcal{F}$-измеримыми функциями на $\Omega$.
+\end{lemma} \leavevmode
+\\
+Конечно же, нас интересует, чтобы введённый нами объект обладал всеми теми же свойствами, которые имело мат. ожидание в дискретном случае. На самом деле, так оно и есть, о чем нам говорит следующая теорема:
+\begin{theorem}
+    Отображение $\xi \to E(\xi)$, заданное на линейном пространстве всех случайных величин, является линейным.
+\end{theorem}
+\end{document}
