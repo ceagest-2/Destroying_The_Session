@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+
+\newcommand{\lectureNumber}{14}
+\newcommand{\lectureTitle}{{Характеристическая функция и её свойства. ЗБЧ в форме Хинчина. ЦПТ.}}
+\newcommand{\courseName}{Теория вероятностей}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Всем надо быть в форме, всем надо Новый год встречать}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Широков Максим Евгеньевич  \par}
+    {\large Автор: \href{https://t.me/mallina_olga}{Оля} \par}
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Характеристическая функция и её свойства}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\linewidth]{самое начало.png}
+\end{figure} 
+Мы уже знаем, что $F_{\xi}(x) = P(\xi \le x)$. Но, оказывается, есть другой способ описания случайных величин, а именно Характеристическая функция:
+\[ \varphi_{\xi} (t) = E(e^{i\xi t}), t\in \mathbb{R} \] 
+Заметим, что мнимую экспоненту можем представить по формуле Тейлора как: $e^{i\xi t} = \cos \xi t + i\sin \xi t$.
+Также есть общее выражения для характеристической функции 
+\[ \varphi_{\xi} (t) = \int_{\Omega} e^{i\xi (\omega)t} \mathbb{P}(d\, \omega) \]   
+Здесь рассмотрим 2 случая. Когда дискретная случайная величина, то есть случайная величина, заданная таблицей: 
+
+
+\[ 
+\begin{array}{|c|c|c|c|}
+    \hline
+    x_1 & x_2 & \ldots & x_m \\ \hline
+    P_{\xi}(1) & P_{\xi}(2) & \ldots & P_{\xi}(m) \\ \hline
+\end{array}
+\]
+Здесь мы уже знаем следующую формулу: $\displaystyle E(g(\xi)) = \sum_{k=1}^{m} g(x_k) e^{itx_k}$. В этом случае $g(x)= e^{itx}$. 
+Тогда получим:
+\[ \varphi_{\xi} (t) = \sum_{k=1}^{m} e^{itx_k} P_{\xi}(k) \] 
+Теперь рассмотрим случай, когда у случайной величины есть плотность, то есть $\exists p_{\xi}(x)$. Мы уже знаем, что в этом случае справедлива следующая формула: $\displaystyle E(g(\xi)) = \int_{-\infty}^{+\infty} g(x) p_{\xi}(x) \,dx$. 
+Тогда получим:
+\[ \varphi_{\xi}(t) = \int_{-\infty}^{+\infty} e^{itx} p_{\xi}(x)\, dx\]  
+
+\subsection*{Свойства характеристической функции}
+\begin{enumerate}
+    \item $\varphi_{\xi}(0) = 1$, $|\varphi_{\xi}(t)|\leq 1$
+    \item $\varphi_{\xi}(t)$ равномерно непрерывна на $\mathbb{R}$
+    \item $\overline{\varphi_{\xi}(t)} = \varphi_{\xi}(-t)$
+    \item $\varphi_{\xi}(t) = Re\, \varphi_{\xi}(t) \iff \xi$ симметрично распределена.\\
+    Симметрично распределена означает, что:
+    \[ P(\xi\in A) = P(\xi\in -A)\] 
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{4 свойство.png}
+\end{figure}  
+    \item Если $\exists E(|\xi|^k), k= 1,2, \ldots n$, тогда 
+    \[  \exists  \left.\frac{d^k \varphi(t)}{dt^k}\right|_{t=0} = i^k E(\xi^k) \Rightarrow E(\xi^k) = \frac{1}{i^k} \varphi^{(k)}(0) \]
+\end{enumerate}
+
+\begin{theorem}
+    Если СВ $\xi$ и $\eta$ независимы, то 
+    \[ \varphi_{\xi+\eta}(t) = \varphi_{\xi}(t) \cdot \varphi_{\eta}(t) \]
+\end{theorem}
+
+\begin{proof}
+    По определению:
+    \[ \varphi_{\xi+\eta}(t) = E(e^{it(\xi+\eta)}) < E(e^{it\xi}\cdot e^{it\eta}) = E(e^{it\xi})\cdot E(e^{it\eta})  \] 
+    При этом величины $e^{it\xi}$ и  $e^{it\eta}$ также независимы (доказательство этого факта остаётся читателю как упражнение). 
+\end{proof}
+
+\begin{consequence}
+    Если $\xi_1, \xi_2, \ldots , \xi_n$ независимы в совокупности, то 
+    \[ \varphi_{\!\sum\limits_{k=1}^{n}\!\xi_k}(t) = \prod_{k=1}^{n}\varphi_{\xi_k}(t) \]
+\end{consequence}
+
+\begin{proof}
+    Доказательство по индукции. Здесь важно понимать, что благодаря тому, что $\xi_1, \xi_2, \ldots , \xi_n$ независимы в совокупности, то следующие величины также независимы: $\alpha = \xi_1+ \ldots + \xi_{n-1}$ и $\beta = \xi_n$. 
+    Тогда $\varphi_{\alpha+\beta} (t) = \varphi_{\alpha}(t) \cdot \varphi_{\beta}(t)$. Но, в силу предположения индукции, $\displaystyle \varphi_{\alpha}(t) = \prod_{k=1}^{n-1} \varphi_{\xi_k}(t)$, а $\varphi_{\beta}(t) = \varphi_{\xi_n}(t)$. 
+    Итого получили требуемое.
+\end{proof}
+
+\begin{theorem}
+    [единственности] Пусть $\xi$ и $\eta$ --- произвольные СВ. Тогда 
+    \[ F_{\xi}(x) = F_{\eta} (x) \ \forall x \iff \varphi_{\xi}(t) = \varphi_{\eta}(t) \ \forall t \]
+\end{theorem}
+
+\begin{definition}
+    Последовательность СВ $\xi_1, \xi_2, \ldots, \xi_n, \ldots$ слабо сходится к СВ $\xi_{*}$, если 
+    \[ F_{\xi_n}(x) \to F_{\xi_*}(x) \ \forall x\in \mathbb{C}_{\xi_*} \text{, где } \mathbb{C}_{\xi_*} = \{ x_0\in \mathbb{R}| F_{\xi_*}(x_0) \text{ --- непрерывна} \}   \] 
+\end{definition}
+
+\begin{theorem}
+    [непрерывности] Пусть $\xi_1, \xi_2, \ldots, \xi_n$ --- произвольная последовательность СВ.
+    \begin{enumerate}
+        \item Если $\xi_n \xrightarrow{W} \xi_* $, то $\varphi_{\xi_n}(t) \to \varphi_{\xi_*} (t) \ \forall t$.
+        \item Если $\varphi_{\xi_n}(t)\to \psi(t) \ \forall t$, $|\psi(t)|< +\infty \ \forall t$. Причём, $\psi(t)$ непрерывна при $t=0$. Тогда 
+        \[ \exists \xi_*: \xi_n \xrightarrow{W} \xi_* \text{ и } \varphi_{\xi_*}(t) = \psi(t) \] 
+    \end{enumerate}
+\end{theorem}
+
+
+\section{ЗБЧ в форме Хинчина}
+Вспомним, что такое ЗБЧ. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{ЗБЧ.png}
+\end{figure} 
+\[ \langle \xi \rangle_n = \frac{1}{n} \sum_{k=1}^{n} \xi_k \to a=E(\xi) \]
+Ранее, в ЗБЧ Чебышева, мы уже доказали следующее: 
+\begin{equation}
+    \forall \varepsilon>0 \  P(|\langle \xi \rangle_n -a| \ge \varepsilon) \to 0, n\to \infty
+    \tag{*}
+    \label{eq:1}
+\end{equation}
+
+\begin{lemma}
+    \label{lem:2.1}
+    Если $\xi_n  \xrightarrow{W} \eta_a$, то 
+    \[ \forall \varepsilon>0 \ P(|\xi-a| > \varepsilon) \to 0 \]
+\end{lemma}
+
+\begin{theorem}
+    Пусть $\xi_1, \xi_2, \ldots, \xi_n$ --- последовательность одинаково распределённых независимых в совокупности СВ с конечным мат. ожиданием a.
+    Тогда выполнено \eqref{eq:1}. 
+\end{theorem}
+
+\begin{proof}
+    Обозначим $\eta_n = \langle \xi \rangle_n$. Необходимо доказать, что $\eta_n \xrightarrow{W} \eta_a$ т.ч. $P(\eta_a=a)=1$. 
+    То есть эта предельная величина будет величиной со следующей таблицей:
+    \[ \begin{array}{|c|}
+        \hline
+        a \\ \hline
+        1 \\ \hline
+    \end{array} \]
+    Найдём следующую характеристическую функцию:
+    \[ \varphi_{\eta_n} (t) = E\left( e^{it \frac{1}{n}  \sum\limits_{k=1}^{n}\xi_k} \right) \boxed{=} \]   
+    Обозначим $\frac{t}{n} = t'$. Тогда
+    \[  \boxed{=} \  \varphi_{\sum\limits_{k=1}^{n}\xi_k} (t') = \varphi_{\sum\limits_{k=1}^{n}\xi_k} \left(\frac{t}{n}\right) = \prod_{k=1}^{n} \varphi_{\xi_k} \left(\frac{t}{n}\right) = \left[ \varphi_\xi \left(\frac{t}{n}\right)\right]^n \boxed{=} \]
+    Далее заметим, что нам известно, что есть конечное мат. ождание, а значит есть первая производная в нуле, а соответственно верно следующее:
+    \[ \varphi_{\xi_1} (t) = \varphi_{\xi_1}(0) + \varphi'_{\xi_1} (0)t + o(t) = 1+ iat+ o(t) \]  
+    Подставим это разложение в ряд Тейлора в предыдущую формулу и получим:
+    \[  \boxed{=}\  \left(1 + iat\frac{t}{n} + o\left(\frac{t}{n}\right)\right)^n = e^{iat}  = \psi(t) \]  
+    Но с другой стороны, по определению $e^{iat} = \varphi_{\eta_*} (t)$. 
+    Пользуясь леммой \ref{lem:2.1} получаем end of the proof.
+\end{proof}
+
+\begin{remark}
+    В предыдущей теореме конечность мат. ожидания надо понимать в строгом смысле, то есть интеграл определяющий должен абсолютно сходиться. 
+\end{remark}
+
+\section{Центральная предельная теорема}
+
+\begin{theorem}
+    Пусть $\xi_1, \xi_2, \ldots \xi_n$ --- последовательность одинаково распределённых независимых в совокупности СВ с конечным мат. ожиданием a и дисперсией $\sigma^2$.
+    Рассмотрим случайную величину 
+    \[ \gamma_n= \left[ \sum_{k=1}^{n} \xi_k \right]_n =  \frac{\sum{\xi_k} - E(\sum \xi_k)}{\sqrt{D(\sum \xi_k)}} \]
+    Тогда утверждается, что
+    \[ \gamma_n= \left[ \sum_{k=1}^{n} \xi_k \right]_n =  \frac{\sum{\xi_k} - E(\sum \xi_k)}{\sqrt{D(\sum \xi_k)}} \xrightarrow{W} N(0,1) \]
+    Также можно записать это в следующем виде:
+    \[ P(\gamma_n \in [a,b]) \xrightarrow[n\to \infty]{} \int_{a}^{b} \frac{e^{-\frac{x^2}{2}}}{\sqrt{2\pi}} \,dx \] 
+\end{theorem}
+
+\begin{remark}
+    Надеемся, что все знают следующее:
+    \[ \varphi_{N(0,1)}(t) = e^{-\frac{t^2}{2}} \] 
+\end{remark}
+
+\begin{proof}
+    Для доказательства ЦПТ нам необходимо доказать следующее:
+    \[ \varphi_{\gamma_n}(t) \to \varphi_{N(0,1)}(t) = e^{-\frac{t^2}{2}} \]   
+    Представим $\gamma_n$ в следующем виде:
+    \[ \gamma_n = \frac{\sum \xi_k^c}{\sqrt{n}\sigma} \]   
+    Для тех, кто не помнит, что такое центровка, напомним: $\xi_k^c = \xi_k - a$. 
+    \[ \varphi_{\gamma_n} (t) = E \left( e^{-t \left(\frac{\sum \xi_k^c}{\sqrt{n}\sigma}\right)}  \right) \boxed{=}  \]
+    Обозначим $t'= \frac{t}{\sqrt{n}\sigma}$. Тогда:
+    \[ \boxed{=} \ \varphi_{\scriptscriptstyle\sum \xi_k^c} \left(\frac{t}{\sqrt{n}\sigma}\right)  = \prod_{k=1}^n \varphi_{\xi_k^c} \left( \frac{t}{\sqrt{n}\sigma} \right) = \left( \varphi_{\xi_1^c} \left(\frac{t}{\sqrt{n}\sigma}\right) \right)^n {\color{red}\boxed{=}} \]
+    Теперь нам снова необходимо разложение в ряд Тейлора:
+    \[ \varphi_{\xi_1^c}(t) = 1+ \varphi'(0)t + \frac{\varphi''(0)}{2}t^2 + o(t^2) \] 
+    Посколько величина центрированая, то её мат. ожидание = 0, тогда линейного члена не будет и итого:
+    \[ \varphi_{\xi_1^c}(t) = 1 - \frac{\sigma^2}{2}t^2 + o(t^2) \] 
+    \[ {\color{red}\boxed{=}} \ \left(1-\frac{\sigma^2}{2}\frac{t^2}{n\sigma^2} + o\left(\frac{t^2}{n\sigma^2}\right)\right)^n \to e^{-\frac{t^2}{2}}  \]   
+\end{proof}
+
+
+
+
+\end{document}
