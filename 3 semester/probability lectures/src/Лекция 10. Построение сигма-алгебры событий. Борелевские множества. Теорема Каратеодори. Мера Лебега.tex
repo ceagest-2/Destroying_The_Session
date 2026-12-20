@@ -48,13 +48,14 @@
 
 \section{Построение сигма-алгебры событий}
 \begin{definition}
-    Вспомним, что тройка Колмогорова это $\{ \Omega, \mathcal{F}, \mathbb{P} \}$. 
-    Здесь $\Omega$ --- произвольное множество, элементы которого мы считаем элементарными событиями (оно может быть счётным, а может быть и не счётным).
-    Также выделенная нами сигма-алгебра $\mathcal{F}$ и  $\mathbb{P} : \mathcal{F} \to [0,1], \mathbb{P}$ --- вероятностная мера:
-    \[ 1) \mathbb{P}(\varnothing) = 0, \ \mathbb{P}(\Omega) = 1  \]
-    \[ 2) \mathbb{P} ( \bigcup_k A_k) = \sum_{k} P(A_k) \] 
-\end{definition}
-
+    Вероятностным пространством называется тройка $(\Omega, \mathcal{F}, \mathbb{P})$, где $\Omega$ --- множество элементарных исходов, $\mathcal{F}$ --- сигма-алгебра подмножеств множества $\Omega$, а $\mathbb{P}$ --- вероятностная мера на $\mathcal{F}$.
+    Причём пара $(\Omega, \mathcal{F})$ называется измеримым пространством, а $\mathbb{P} \colon \mathcal{F} \to [0, 1]$ обладает свойствами:
+    \begin{enumerate}
+        \item $\mathbb{P}(\varnothing) = 0$ и $\mathbb{P}(\Omega) = 1$.
+        \item $\mathbb{P}\left(\displaystyle  \bigsqcup_{k \in I} A_k\right) = \displaystyle \sum_{k \in I} \mathbb{P}(A_k)$ --- счётная аддитивность, где $\bigsqcup$ --- дизъюнктное объединение, а $I$ --- конечное или счётное множество индексов.
+    \end{enumerate}
+\end{definition} \leavevmode
+\\
 Теперь поговорим о следующих двух задачах:
 \begin{enumerate}
     \item Как строить $\mathcal{F}$
@@ -62,27 +63,27 @@
 \end{enumerate}
 Разберёмся с первой задачей, но сначала разберём следующую лемму:
 
-\begin{lemma}
+\begin{lemma}[Basic lemma]
     Пусть $\Omega$ --- произвольное множество и $\mathcal{E}$ --- класс подмножеств в $\Omega$.\\
-     Тогда $\exists! \sigma$-алгебра $\sigma(\mathcal{E})$ т.ч.:
+     Тогда $\exists! \sigma$-алгебра $\sigma(\mathcal{E})$ такая, что:
      \begin{enumerate}
         \item $ \mathcal{E} \subseteq \sigma(\mathcal{E}) $
-        \item Если $\mathcal{F}$ --- любая $\sigma$-алгебра т.ч. $\mathcal{E} \subseteqq \mathcal{F}$, то $\sigma(\mathcal{E}) \subseteq \mathcal{F}$
+        \item если $\mathcal{F}$ --- любая $\sigma$-алгебра такая, что $\mathcal{E} \subseteq \mathcal{F}$, то $\sigma(\mathcal{E}) \subseteq \mathcal{F}$
      \end{enumerate} 
 \end{lemma}
 
 
 \begin{example}
-    Вспомним из "школьной" математики понятие выпуклой оболочки множества. Пусть у нас есть невыпуклое множество A. Мы знаем, что у каждого невыпуклого множества есть однозначно определённое множество, содержащее это невыпуклое. 
+    Вспомним из "школьной" \, математики понятие выпуклой оболочки множества. Пусть у нас есть невыпуклое множество A. Мы знаем, что у каждого невыпуклого множества есть однозначно определённое множество, содержащее это невыпуклое. 
       \begin{figure}[H]
     \centering
-    \includegraphics[width=0.65\linewidth]{примерчик для понимания.png}
+    \includegraphics[width=1\linewidth]{примерчик для понимания.png}
 \end{figure} 
 \end{example}
 
 
 \begin{example}
-    Пусть $\mathcal{E} = \{A\}, \ A \subsetneq \Omega, \ A\neq \varnothing $. Тогда $\sigma(A) = \{ \varnothing, \Omega, A, \overline{A}$ \}. Фактически в этом примере $\sigma(A) = \sigma(\mathcal{E})$.
+    Пусть $\mathcal{E} = \{A\}, \ A \subsetneq \Omega, \ A\neq \varnothing $. Тогда $\sigma(A) = \{ \varnothing, \Omega, A, \overline{A} \}$. Фактически в этом примере $\sigma(A) = \sigma(\mathcal{E})$.
 \end{example}
 
 \begin{example}
@@ -90,9 +91,9 @@
       \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{картиночка для понимания.png}
-\end{figure} 
-
-    Имеем 4 множества: нештрихованное, штрихованное только розовым, штрихованное только голубым, штрихованное и розовым, и голубым. Обозначим их $D_1, D_2, D_3, D_4$. Оставим в качестве упражнения умному читателю проверить, что $\sigma(\mathcal{E}) = \{ \varnothing, D_1, ... , D_4, D_1D_2, ... , D_1D_2D_3 \Omega \} $. 
+\end{figure} \leavevmode
+\\
+Имеем 4 множества: нештрихованное, штрихованное только розовым, штрихованное только голубым, штрихованное и розовым, и голубым. Обозначим их $D_1, D_2, D_3, D_4$. Оставим в качестве упражнения умному читателю проверить, что $\sigma(\mathcal{E}) = \{ \varnothing, D_1, ... , D_4, D_1D_2, ... , D_1D_2D_3 \Omega \} $. 
 \end{example}
 
 
@@ -106,70 +107,64 @@
 
 
 \section{Борелевские множества}
+\begin{definition}
+    Пусть $\Omega = [0, 1]$, $\mathcal{E} = \{[a, b] \subseteq \Omega \; | \; a \leq b\}$. Тогда $\sigma$-алгебра $\sigma(\mathcal{E})$, обозначаемая $\mathcal{B}([0, 1])$, называется \textbf{борелевской} $\sigma$-алгеброй в отрезке $[0, 1]$. Здесь под $\sigma(\mathcal{E})$ подразумевается та самая наименьшая по включению $\sigma$-алгебра, которая существует и единственна по \textnormal{basic lemma}.
+\end{definition} \leavevmode
+\\
+Поймём, что за объект мы получили. Имеем:
+\begin{itemize}
+    \item $[a,b] \in \mathcal{B}([0,1])$
+    \item $(a,b) \in \mathcal{B}([0,1])$. Поймём, почему это так:
+    $(a,b) =  [a,b] \setminus \{a, b\} $\\
+    Также имеем, так как в этом классе содержатся интервалы, то и полуинтервалы тоже:
+    \item $ (a,b] \in \mathcal{B}([0,1])$
+    \item $[a,b) \in \mathcal{B}([0,1])$ \\
+    Также заметим, что 
+    \item $\mathbb{Q} \cap [0, 1] \in \mathcal{B}([0,1])$ (здесь $\mathbb{Q}$ --- множество рациональных точек)
+    \item $\mathbb{I} \cap [0, 1] \in \mathcal{B}([0,1])$ (здесь $\mathbb{I}$ --- множество иррациональных точек)
+\end{itemize} \leavevmode
+\\
+Мы определили борелевскую $\sigma$-алгебру как наименьшую по включению $\sigma$-алгебру, содержащую все отрезки, лежащие в $\Omega = [0, 1]$. Нетрудно показать, что с тем же успехом вместо отрезков мы могли бы взять все интервалы, лежащие в $\Omega$, то есть определить борелевскую $\sigma$-алгебру как наименьшую по включению $\sigma$-алгебру, содержащую \textit{затравочный} класс $\mathcal{E}' = \{(a, b) \subseteq \Omega \; | \; a < b\}$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{еще одна картиночка с леммой.png}
+\end{figure} \leavevmode
+\\
+Понятно, что затравочным классом также можно взять $\mathcal{E}'' = \{[a, b) \subseteq \Omega \; | \; a < b\}$. \\
+Теперь мы хотим распространить понятие $\sigma$-алгебры на $\mathbb{R}^n$.
 
 \begin{definition}
-    Борелевские множества строятся следующим образом: пусть $\Omega = [0,1]$. В качестве $\mathcal{E} = \{ [a,b] \subseteq \Omega \} (a\leq b)$. 
-    Тогда $\sigma(\mathcal{E}) := B([0,1])$ --- борелевская $\sigma$-алгебра в отрезке $[0,1]$. \\
-    Поймём, что за объект мы получили. Имеем:
-    \begin{itemize}
-        \item $[a,b] \in B([0,1])$
-        \item $(a,b) \in B([0,1])$. Поймём, почему это так:
-        $(a,b) =  [a,b] \setminus (\{a\}, \{b\}) $\\
-        Также имеем, так как в этом классе содержатся интервалы, то и полуинтервалы тоже:
-        \item $ (a,b] \in B([0,1])$
-        \item $[a,b) \in B([0,1])$ \\
-        Также заметим, что 
-        \item $Q\in B([0,1])$ (здесь $Q$ --- множество рациональных точек)
-        \item $I\in B([0,1])$ (здесь $I$ --- множество иррациональных точек)
-    \end{itemize}
+    Пусть $\Omega = \mathbb{R}^n$. Пусть 
+    \[\mathcal{E} = \{B_r(x) \subseteq \Omega \; | \; r > 0, \; x \in \mathbb{R}^n\}, \quad B_r(x) = \{y \in \mathbb{R}^n \; | \; \rho(y, x) < r\}\] 
+    Тогда $\sigma$-алгебра $\sigma(\mathcal{E})$, обозначаемая $\mathcal{B}(\mathbb{R}^n)$, называется \textbf{борелевской} $\sigma$-алгеброй в $\mathbb{R}^n$. Здесь под $\sigma(\mathcal{E})$ подразумевается та самая наименьшая по включению $\sigma$-алгебра, которая существует и единственна по \textnormal{basic lemma}.
 \end{definition}
-
 \begin{definition}
-    Борелевскую $\sigma$-алгебру можно определить как минимальную $\sigma$-алгебру, содержащую открытые подмножества. То есть, действительно, альтернативный способ: 
-    \[ \mathcal{E}' = \{ (a,b) \} \]  
-      \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{еще одна картиночка с леммой.png}
-\end{figure} 
-    Также можно взять следующий затравочный класс:
-    \[ \mathcal{E}'' = \{ [a,b) \} \]
+    \textbf{Конечно-аддитивной вероятностной мерой} на алгебре $\mathcal{E}$ подмножеств множества $\Omega$ называется функция $\mathbb{P} \colon \mathcal{E} \to [0, 1]$ такая, что 
+    \[\mathbb{P}(\varnothing) = 0, \; \; \mathbb{P}(\Omega) = 1, \; \; \mathbb{P} \left(\bigsqcup_{k = 1}^n A_k \right) = \sum_{k = 1}^n \mathbb{P}(A_k)\]
+    для любого конечного набора попарно непересекающихся множеств $A_1, \ldots, A_n$ из $\mathcal{E}$.
 \end{definition}
-
 \begin{definition}
-    Определим борелевскую $\sigma$-алгебру в $\mathbb{R}^n$ : $B(\mathbb{R}^n)$ 
-    \[ \mathcal{E} = \{ \text{все открытые шары} \} \] 
-    Напомним, что шар это:
-    \[ U _{\varepsilon, r} = \{ \overline{x} \in \mathbb{R}^n | \rho (\overline{x},\overline{r}) < \varepsilon \} \]
-\end{definition}
-
+    Будем говорить, что конечно-аддитивная вероятностная мера $\mathbb{P}$ на алгебре $\mathcal{E}$ подмножеств $\Omega$ \textbf{непрерывна в нуле}, если для любой последовательности $\{A_k\}_{k = 1}^{\infty} \subset \mathcal{E}$ такой, что 
+    \[A_{k + 1} \subseteq A_k \; \; \forall k \in \mathbb{N} \quad \text{ и } \quad \bigcap_{k = 1}^{\infty} A_k = \varnothing,\]
+    выполнено
+    \[\lim_{k \to \infty} \mathbb{P}(A_k) = 0\]
+\end{definition} \leavevmode
+\\
 Теперь разберёмся со следующим вопросом: как строить $\mathbb{P}$. Здесь на помощь нам придёт теорема Каратеодори.
-
-\begin{theorem}
-    (Каратеодори) Пусть $\mathcal{E}_0$ --- алгебра подмножеств в $\Omega$ и $\mathbb{P}_0$ --- конечно-аддитивная мера на $\mathcal{E}_0$ т.ч. $\mathbb{P}_0(\varnothing) = 0, \mathbb{P}_0(\Omega) = 1$.
-    Конечная аддитивность означает, что 
-    \[ \mathbb{P}_0 (\displaystyle \bigcup_{i=1}^n A_i) = \sum _{i=1}^n \mathbb{P}_0 (A_i), A_i \cap A_j =\varnothing \ \forall i,j \]
-    Также потребуем, чтобы эта функция $\mathbb{P}_0$ была непрерывна в 0, то есть:
-    \[ \forall A_n\supseteq A_{n+1} \supseteq A_{n+2} \supseteq \ldots : \bigcap_{k=1}^\infty A_k = \varnothing, \ A_k\in \mathcal{E}_0 \ \forall k \]
-    \[ \lim\limits_{k\to \infty} \mathbb{P}_0(A_k) = 0 \] 
-    Тогда $\exists!$ счётно-аддитивная вероятностная мера $\mathbb{P}$ на $\sigma(\mathcal{E}_0) = F$ т.ч. сужение этой счётно-аддитивной меры совпадает с $\mathbb{P}_0$: $| \mathbb{P}|_{\mathcal{E}_0} = \mathbb{P}_0$. 
+\begin{theorem}[Каратеодори] 
+    Пусть $\mathcal{E}_0$ --- алгебра подмножеств в $\Omega$. Пусть $\mathbb{P}_0$ --- конечно-аддитивная вероятностная мера на $\mathcal{E}_0$, обладающая свойством непрерывности в нуле. \\ 
+    Тогда существует единственная счётно-аддитивная вероятностная мера $\mathbb{P}$ на $\sigma$-алгебре $\sigma(\mathcal{E}_0)$, которая является \textbf{продолжением} меры $\mathbb{P}_0$, то есть 
+    \[\mathbb{P} \Big|_{\mathcal{E}_0} = \mathbb{P}_0\]
 \end{theorem}
 
 
 \section{Мера Лебега}
-
-\begin{definition}
-    $\Omega = [0,1], \mathcal{E}_0 = \{$алгебра, порождённая отрезками $[a,b]$ и интервалами $(a,b) \}$. Тогда $\mathbb{P}_0 (A) = l(A)$.
-    В данном случае $\sigma(\mathcal{E}_0) = B([0,1])$. 
-\end{definition}
-
-
-
-
-
-
-
-
-
-
-
+Построение меры Лебега на $[0, 1]$ является классическим примером применения теоремы Каратеодори.
+\paragraph{Затравочный класс (алгебра).} В качестве исходного класса множеств $\mathcal{E}_0$ берется алгебра, состоящая из всех полуинтервалов вида $[a, b)$ на отрезке $[0, 1]$ и конечных объединений таких полуинтервалов.
+\paragraph{Задание пред-меры.} На этой алгебре определяется функция $\mathbb{P}_0$, которая для элементарных полуинтервалов равна их длине:
+\[\mathbb{P}_0([a, b)) = b - a\]
+Для конечных объединений непересекающихся полуинтервалов мера равна сумме длин этих полуинтервалов. Доказывается, что эта функция является конечно-аддитивной вероятностной мерой на алгебре $\mathcal{E}_0$, и что она обладает свойством непрерывности в нуле (можно глянуть в книжке Ширяева).
+\paragraph{Продолжение по Каратеодори.} Согласно теореме Каратеодори, существует единственное счётно-аддитивное продолжение меры $\mathbb{P}_0$ с алгебры $\mathcal{E}_0$ на всю порождённую ей борелевскую $\sigma$-алгебру $\mathcal{B}([0, 1])$. Это продолжение и называется \textbf{мерой Лебега} $\mathbb{P}_{L}$.
+\paragraph{Вероятностное пространство $([0, 1], \mathcal{B}([0, 1]), \mathbb{P}_L)$.} После построения меры Лебега на борелевской $\sigma$-алгебре $\mathcal{B}([0, 1])$ у нас появилась возможность описать в рамках аксиоматики Колмогорова эксперимент по случайному бросанию точки в отрезок $[0, 1]$. \\
+Положив $\Omega = [0, 1]$, $\mathcal{F} = \mathcal{B}([0, 1])$, $\mathbb{P} = \mathbb{P}_L$, мы получаем простейшее недискретное вероятностное пространство $([0, 1], \mathcal{B}([0, 1]), \mathbb{P}_L)$. Это вероятностное пространство описывает случайное бросание точки в отрезок $[0, 1]$.
 \end{document}
