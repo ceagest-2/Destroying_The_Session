@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+\usepackage{dsfont}
+
+\DeclareMathOperator{\cov}{cov}
+
+\newcommand{\lectureNumber}{8}
+\newcommand{\lectureTitle}{Многомерное распределение. Ковариационная матрица. Неравнества Чебышева. Закон больших чисел в форме Чебышева и закон устойчивости частот.}
+\newcommand{\courseName}{Теория вероятностей}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Если хочешь рассмешить Бога, расскажи ему о своих планах}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Широков Максим Евгеньевич \par}
+    {\large Автор: \href{https://t.me/ceagest}{Юра} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Многомерное распределение. Ковариационная матрица}
+
+Пока считаем, что у нас задано некоторое вероятностное пространство, имеющее пространством элементарных исходов $\Omega = \{\omega_1, \ldots, \omega_N\}$ с распределением вероятностей $\{p_1, \ldots, p_N\}$.
+\begin{definition}
+    Набор из $n$ случайных величин $\xi_1, \ldots, \xi_n$ будем называть \textbf{случайным вектором}:
+    \[\xi = 
+    \begin{pmatrix}
+        \xi_1 & \ldots & \xi_n
+    \end{pmatrix}^T
+    \]
+\end{definition} \leavevmode
+\\
+Пусть $\forall k \in \{1, \ldots, n\}$ случайная величина $\xi_k \sim (x_1^k, \ldots, x_{m_k}^k)$, где значения взяты в порядке возрастания.
+\begin{definition}
+    \textbf{Совместное распределение} случайного вектора --- функция, которая каждой комбинации значений $(x_{k_1}^1, \ldots, x_{k_n}^n)$ вектора $\xi$ ставит в соответствие вероятность её появления:
+    \[P_{\xi}(k_1, \ldots, k_n) = P(\xi_1 = x_{k_1}^1, \ldots, \xi_n = x_{k_n}^n) = \sum_{i: \xi_1(\omega_i) = x_{k_1}^1, \ldots, \xi_n(\omega_i) = x_{k_n}^n} p_i\]
+\end{definition} \leavevmode
+\\
+Несложно видеть, что
+\[\forall M \subset \mathbb{R}^n \quad P(\xi \in M) = \sum_{(k_1, \ldots, k_n): (x_{k_1}^1, \ldots, x_{k_n}^n) \in M} P_{\xi}(k_1, \ldots, k_n)\]
+Маргинальные распределения любой компоненты $\xi_i$ случайного вектора $\xi$ находятся путём суммирования по всем остальным компонентам:
+\[P_{\xi_i}(k_i) = \sum_{k_1, \ldots, k_{i - 1}, k_{i + 1}, \ldots, k_n} P_{\xi} (k_1, \ldots, k_n)\]
+\\ \\
+Далее считаем, что $\Omega$ --- пространство элементарных исходов либо дискретного вероятностного пространства, либо вероятностного пространства по Колмогорову.
+\begin{definition}
+    \textbf{Ковариационной матрицей} (\textbf{или матрицей ковариации}) случайного вектора $\xi$ назовём матрицу
+    \[\mathbb{C}_{\xi} = \left\lVert \cov (\xi_i, \xi_j) \right\rVert \]
+\end{definition} \leavevmode
+\\
+Как несложно догадаться, 
+\begin{equation*}
+    \mathbb{C}_{\xi} = 
+    \begin{pmatrix}
+        D(\xi_1) & \cov (\xi_1, \xi_2) & \ldots & \cov (\xi_1, \xi_n) \\
+        \cov (\xi_2, \xi_1) & D(\xi_2) & \ldots & \cov (\xi_2, \xi_n) \\
+        \vdots & \vdots & \ddots & \vdots \\
+        \cov (\xi_n, \xi_1) & \cov (\xi_n, \xi_2) & \ldots & D(\xi_n) \\
+    \end{pmatrix}
+\end{equation*}
+
+\paragraph{Свойства коварационной матрицы.}
+\begin{enumerate}
+    \item Матрица $\mathbb{C}_{\xi}$ симметрична.
+    \begin{proof}
+        Метод пристального взгляда.
+    \end{proof}
+    \item Матрица $\mathbb{C}_{\xi}$ положительно полуопределена, то есть 
+    \[\forall x \in \mathbb{R}^n \quad x^T \mathbb{C}_{\xi} x \geq 0\]
+    \begin{proof}
+        Фиксируем $x = 
+        \begin{pmatrix}
+            x_1 & \ldots & x_n
+        \end{pmatrix}^T \in \mathbb{R}^n
+        $ и рассматриваем неотрицательную случайную величину 
+        \[\eta = \left(\sum_{i = 1}^n x_i (\xi_i)_c \right)^2, \; \; (\xi_i)_c = \xi_i - E(\xi_i)\]
+        Из свойств мат. ожидания получаем 
+        \[0 \leq E(\eta) = E\left(\sum_{i = 1}^n x_i (\xi_i)_c \right)^2 = \sum_{i = 1}^n \sum_{j = 1}^n x_i E((\xi_i)_c (\xi_j)_c) x_j = \sum_{i = 1}^n \sum_{j = 1}^n x_i \cov (\xi_i, \xi_j) x_j = x^T \mathbb{C}_{\xi} x\]
+    \end{proof}
+\end{enumerate}
+
+\section{Неравенства Чебышева}
+
+\begin{theorem}[Первое неравенство Чебышева, неравенство Маркова]
+    Пусть $\xi$ --- \underline{неотрицательная} случайная величина с конечным мат. ожиданием. Тогда
+    \[\forall C > 0 \quad P(\xi \geq C) \leq \frac{E(\xi)}{C}\]
+\end{theorem}
+
+\begin{proof}
+    Зафиксируем $C > 0$. Пусть 
+    \[A_C = \{\omega \in \Omega \; | \; \xi \geq C\}\]
+    Построим неравенство с помощью индикаторной функции $\mathds{1}_{A_C}$. Заметим, что 
+    \[\forall \omega \in \Omega \quad \xi(\omega) \geq \xi(\omega) \cdot \mathds{1}_{A_C}(\omega) \geq C \cdot \mathds{1}_{A_C}(\omega)\]
+    Тогда
+    \[E(\xi) \geq E(C \cdot \mathds{1}_{A_C}) = C \cdot E(\mathds{1}_{A_C}) = C \cdot P(\xi \geq C)\]
+\end{proof} \leavevmode
+\\
+Отметим, что приведённое доказательство справедливо как в дискретном, так и в непрерывном случае.
+\begin{theorem}[Второе неравенство Чебышева, неравенство Чебышева, неравенство Чебышева для отклонений]
+    Пусть $\xi$ --- произвольная случайная величина, имеющая конечные мат. ожидание и дисперсию. Тогда 
+    \[\forall \varepsilon > 0 \quad P(\left\lvert \xi - E(\xi) \right\rvert \geq \varepsilon) \leq \frac{D(\xi)}{\varepsilon^2}\]
+\end{theorem}
+
+\begin{proof}
+    Определим неотрицательную случайную величину 
+    \[\eta = (\xi - E(\xi))^2\]
+    По первому неравенству Чебышева для $\eta$ при $C = \varepsilon^2$:
+    \[P(\left\lvert \xi - E(\xi) \right\rvert \geq \varepsilon) = P(\eta \geq \varepsilon^2) \leq \frac{E(\eta)}{\varepsilon^2} = \frac{E\left((\xi - E(\xi))^2\right)}{\varepsilon^2} = \frac{D(\xi)}{\varepsilon^2}\]
+\end{proof}
+
+\begin{remark}
+    Оба неравенства Чебышева являются неулучшаемыми в том смысле, что существуют случайные величины, для которых в этих неравенствах имеют место равенства. За примерами приглашаю в задавальник.
+\end{remark}
+
+\section{Закон больших чисел в форме Чебышева}
+
+\begin{theorem}
+    Пусть $\xi_1, \ldots, \xi_n$ --- последовательность попарно независимых случайных величин, имеющих одно и то же \underline{конечное} математическое ожидание $E(\xi_k) = a$ и одну и ту же \underline{конечную} дисперсию $D(\xi_k) = \sigma^2$. Тогда 
+    \[\forall \varepsilon > 0 \quad P(\left\lvert \left\langle \xi \right\rangle_n - a\right\rvert \geq \varepsilon) \to 0, \; n \to \infty, \quad \left\langle \xi \right\rangle_n = \frac{1}{n} \sum_{k = 1}^n \xi_k\]
+\end{theorem}
+
+\begin{proof}
+    Пусть $\eta_n = \left\langle \xi \right\rangle_n$. По свойствам мат. ожидания и дисперсии:
+    \[E(\eta_n) = E \left(\frac{1}{n} \sum_{k = 1}^n \xi_k\right) = \frac{1}{n} \sum_{k = 1}^n E(\xi_k) = \frac{1}{n} \sum_{k = 1}^n a = a\]
+    \[D(\eta_n) = D \left(\frac{1}{n} \sum_{k = 1}^n \xi_k\right) = \frac{1}{n^2} D\left(\sum_{k = 1}^n \xi_k\right) = [\text{попарная независимость}] = \frac{1}{n^2} \sum_{k = 1}^n D(\xi_k) = \frac{\sigma^2}{n}\]
+    По второму неравенству Чебышева для $\eta_n$:
+    \[P(\left\lvert \eta_n - E(\eta_n) \right\rvert \geq \varepsilon) \leq \frac{D(\eta_n)}{\varepsilon^2}\]
+    Подставляя явные выражения для $E(\eta_n)$ и $D(\eta_n)$, получаем 
+    \[P(\left\lvert \eta_n - a \right\rvert \geq \varepsilon) \leq \frac{\sigma^2}{n \varepsilon^2}\]
+    Переходя к пределу при $n \to \infty$ в неравенстве выше, имеем 
+    \[0 \leq \lim_{n \to \infty} P(\left\lvert \eta_n - a \right\rvert \geq \varepsilon) \leq \lim_{n \to \infty} \frac{\sigma^2}{n \varepsilon^2} = 0\]
+\end{proof} \leavevmode
+\\
+Отметим, что 
+\begin{enumerate}
+    \item Из доказательства вытекает количественная оценка скорости убывания:
+    \[P(\left\lvert \eta_n - a \right\rvert \geq \varepsilon) \leq \frac{\sigma^2}{n \varepsilon^2} = O \left(\frac{1}{n}\right), \; n \to \infty\]
+    \item Условие попарной независимости $\xi_1, \ldots, \xi_n$ можно заменить условием их попарной \textbf{некоррелированности}, то есть 
+    \[\cov (\xi_i, \xi_j) = 0 \quad \forall i \neq j\]
+\end{enumerate}
+
+\section{Закон устойчивости частот}
+Пусть $\Omega$ --- пространство элементарных исходов некоторого эксперимента. Для $A \subset \Omega$ обозначим за $n(A)$ число наступлений события $A$ в серии из $n$ испытаний.
+\begin{theorem}
+    Относительная частота $\frac{n(A)}{n}$ события $A \subset \Omega$ в серии из $n$ независимых испытаний сходится по вероятности к его истинной вероятности $P(A)$ при $n \to \infty$, то есть 
+    \[\forall \varepsilon > 0 \quad \lim_{n \to \infty} P \left(\left\lvert \frac{n(A)}{n} - P(A)\right\rvert \geq \varepsilon \right) = 0\]
+\end{theorem}
+
+\begin{proof}
+    Введём последовательность независимых, одинаково распределённых случайных величин $\xi_1, \ldots, \xi_n$, где $\xi_k = \mathds{1}_A$ --- индикатор наступления события $A$ в $k$-ом испытании. \\
+    Понятно, что 
+    \[n(A) = \sum_{k = 1}^n \xi_k \implies \frac{n(A)}{n} = \frac{1}{n} \sum_{k = 1}^n \xi_k = \left\langle \xi \right\rangle_n\]
+    Кроме прочего, 
+    \[E(\xi_k) = E(\mathds{1}_A) = 1 \cdot P(A) + 0 \cdot (1 - P(A)) = P(A) < +\infty\]
+    \[D(\xi_k) = E(\mathds{1}_A^2) - (E(\mathds{1}_A))^2 = P(A) - (P(A))^2 < +\infty\]
+    Тогда, применяя ЗБЧ в форме Чебышева для последовательности попарно независимых случайных величин $\xi_1, \ldots, \xi_n$ c одинаковым конечным мат. ожиданием, равным $P(A)$, и одинаковой конечной дисперсией, получаем требуемое.
+\end{proof}
+
+\end{document}

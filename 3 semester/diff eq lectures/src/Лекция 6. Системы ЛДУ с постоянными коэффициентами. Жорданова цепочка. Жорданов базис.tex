@@ -84,7 +84,7 @@
     является решением уравнения (\ref{eq:1}), тогда любая их линейная комбинация также является решением уравнения (\ref{eq:1}). \\
     Теперь предположим, что $x(t)$ --- какое-то решение уравнения (\ref{eq:1}), и будем считать, что $x(0) = x_0$. Так как $v_1, \dots, v_n$ линейно
     независимы, тогда их можно считать базисом. Отсюда следует, что \[\exists! \ c_1^0, c_2^0, \dots, c_n^0 \in \mathbb{C}: x_0 = \sum_{k = 1}^{n}
-    c_k^0 \cdot v_k\] Рассмотрим новую функцию \[\widetilde{x}(t) = \sum_{k = 1}^{n} c_k \cdot v_k \cdot e^{\lambda_k \cdot t}\]
+    c_k^0 \cdot v_k\] Рассмотрим новую функцию \[\widetilde{x}(t) = \sum_{k = 1}^{n} c^0_k \cdot v_k \cdot e^{\lambda_k \cdot t}\]
     Утверждается, что такая функция является решением уравнения (\ref{eq:1}), причём \[\widetilde{x}(0) = x_0\]
     Следовательно, $x(t)$ и $\widetilde{x}(t)$ удовлетворяют одному и тому же начальному условию, и $\widetilde{x}(t)$ --- решение уравнения (\ref{eq:1}).
     Тогда по теореме о $\exists!$ решения задачи Коши, $x(t)$ и $\widetilde{x}(t)$ локально совпадают. Отсюда по теореме о продолжении решений получаем
@@ -117,8 +117,8 @@
     \[\lambda_{2k-1} = \alpha_k + i \cdot \beta_k, \ \lambda_{2k} = \alpha_k - i \cdot \beta_k, \quad k = 1, 2, \dots, m\]
     \[v_{2k-1} = \xi_k + i \cdot \eta_k, \ v_{2k} = \xi_k - i \cdot \eta_k, \ \xi_k, \eta_k \in \mathbb{R}^n, \quad k = 1, 2, \dots, m\]
     \[v_{2m+1}, \dots, v_n \in \mathbb{R}^n, \quad \lambda_{2m+1}, \dots, \lambda_n \in \mathbb{R}\]
-    Тогда общее \underline{вещественное} решение уравнения (\ref{eq:1}) имеет вид \[x(t) = \sum_{k=1}^{m} e^{\alpha_k t} \left( a_k \cdot 
-    \Real\left(v_k \cdot e^{\lambda_k t}\right) + b_k \cdot \Imm \left(v_k \cdot e^{\lambda_k t}\right) \right) + \sum_{k = 2m+1}^{n}
+    Тогда общее \underline{вещественное} решение уравнения (\ref{eq:1}) имеет вид \[x(t) = \sum_{k=1}^{m} \left( a_k \cdot 
+    \Real\left(v_{2k - 1} \cdot e^{\lambda_{2k - 1} t}\right) + b_k \cdot \Imm \left(v_{2k - 1} \cdot e^{\lambda_{2k - 1} t}\right) \right) + \sum_{k = 2m+1}^{n}
     c_k \cdot v_k \cdot e^{\lambda_k t} =\]
     \[= \sum_{k=1}^{m} e^{\alpha_k t} \left(a_k \left(\xi_k \cdot \cos(\beta_k t) - \eta_k \cdot \sin (\beta_k t)\right) + b_k \left(\eta_k \cdot 
     \cos(\beta_k t) + \xi_k \cdot \sin(\beta_k t)\right)\right) + \sum_{k = 2m+1}^{n} c_k \cdot v_k \cdot e^{\lambda_k t}\]
@@ -174,7 +174,7 @@ $v_{k_1+1}$ с собственным значением $\lambda_2$. \\ \dots \
 \[\psi_{K_j + p}(t) = \varphi_{K_j+p}(t) \cdot e^{\lambda_j t}\]
 
 \begin{lemma}
-    $\forall j \in \left[1, l\right] \ \forall p \in \left[1, k_j\right]$ справедливы следующие равенства:
+    $\forall j \in \left[1, l\right] \ \forall p \in \left[2, k_j\right]$ справедливы следующие равенства:
     \begin{enumerate}
         \item \[\dot{\varphi}_{K_j+p}(t) = \varphi_{K_j + p - 1}(t)\]
         \item \[A \cdot \varphi_{K_j+p} (t) = \lambda_j \cdot \varphi_{K_j+p} (t) + \varphi_{K_j + p - 1}(t)\]    

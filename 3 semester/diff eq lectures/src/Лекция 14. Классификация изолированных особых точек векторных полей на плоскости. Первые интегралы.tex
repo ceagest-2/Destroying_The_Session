@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+\usepackage{ulem}
+
+\newcommand{\lectureNumber}{14}
+\newcommand{\lectureTitle}{Классификация изолированных особых точек векторных полей на плоскости. Первые интегралы}
+\newcommand{\courseName}{Элементы дифференциальных уравнений}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\Imm}{Im}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\teor}{\mathrm{\text{Теор.}}^{\ast}}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\const}{const}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Благими намерениями вымощена дорога в ад}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Саулин Сергей Михайлович \par}
+    {\large Автор: \href{https://t.me/ceagest}{Юра} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Классификация изолированных особых точек векторных полей на плоскости}
+
+Теперь рассматриваем автономные системы дифференциальных уравнений на плоскости:
+
+\begin{equation} \label{eq:1}
+    \dot{x} = v(x), \; \; v \in C^1(D),
+\end{equation}
+\[D \subset \mathbb{R}^2 \text{ --- область}\]
+Пусть $x_0 \in D$ --- особая точка векторного поля $v$, то есть $v(x_0) = 0$. Тогда, так как векторное поле у нас $C^1$ гладкое всюду на $D$, а $D$, в частности, открытое множество, то $v$ является $C^1$ гладким в некотором шарике с центром в $x_0$. Значит можем разложить $v$ по формуле Тейлора с остаточным членом в форме Пеано:
+\[v(x) = \underbrace{v(x_0)}_{0} + \underbrace{d v \Big|_{x = x_0}}_{A} (x - x_0) + \overline{o} (\left\lvert x - x_0 \right\rvert), \; x \to x_0\]
+\[\implies\]
+\[v(x) = A(x - x_0) + \overline{o}(\left\lvert x - x_0 \right\rvert), \; x \to x_0\]
+Здесь матрица $A$ есть ни что иное, как матрица Якоби отображения $v$, посчитанная в точке $x = x_0$, то есть 
+\[A = d v \Big|_{x = x_0} = \left(\frac{\partial v_i}{\partial x_j} \Big|_{x = x_0}\right)_{i, j = 1}^2\]
+Выполнив замену $z = x - x_0$ и заметив, что $\dot{z} = \dot{x}$, получаем
+\[\dot{z} = Az + \overline{o}(\left\lvert z \right\rvert), \; z \to 0\]
+Итак, мы записали наше исходное уравнение \eqref{eq:1} в окрестности особой точки $x = x_0$. Рассмотрим же тогда новую систему 
+\begin{equation} \label{eq:2}
+  \dot{z} = Az,  
+\end{equation}
+называемую \textbf{линеаризованной} системой в окрестности точки $x = x_0$. Изучая устройство решений этой системы, мы будем классифицировать изолированные особые точки векторного поля. Очень важно, что рассматриваемые нами особые точки --- \textit{изолированные}, то есть те, для которых существует окрестность, в которой нет других особых точек. \\
+Пусть 
+\[A = 
+\begin{pmatrix}
+    a & b \\
+    c & d
+\end{pmatrix},
+\; \; a, b, c, d \in \mathbb{R},
+\quad \quad \quad 
+z = 
+\begin{pmatrix}
+    x \\
+    y    
+\end{pmatrix}
+\]
+Тогда наша линеаризованная система \eqref{eq:2} переписывается в виде 
+\begin{equation} \label{eq:3}
+    \begin{cases}
+        \dot{x} = ax + by \\
+        \dot{y} = cx + dy
+    \end{cases}
+\end{equation}
+Таким образом, задача о локальном поведении фазовых траекторий системы \eqref{eq:1} свелась к изучению фазовых траекторий системы \eqref{eq:2} в окрестности точки $(0, 0)$. \\
+Пусть $\lambda_1, \lambda_2$ --- собственные значения матрицы $A$. Рассмотрим случаи: \\
+\underline{\textbf{Случай 1.}} $\lambda_1, \lambda_2 \in \mathbb{R} \setminus \{0\}$, $\lambda_1 \neq \lambda_2$. \\
+Тогда в Жордановом базисе система \eqref{eq:3}, очевидно, имеет следующий вид 
+\begin{equation*}
+    \begin{cases}
+        \dot{\xi} = \lambda_1 \xi \\
+        \dot{\eta} = \lambda_2 \eta
+    \end{cases}
+    \implies
+    \begin{cases}
+        \xi(t) = C_1 e^{\lambda_1 t} \\
+        \eta(t) = C_2 e^{\lambda_2 t}
+    \end{cases},
+    \; \; 
+    C_1, C_2 \in \mathbb{R}
+\end{equation*}
+
+\begin{itemize}
+    \item Если $C_1 = 0$, то $\eta(t) = C_2 e^{\lambda_2 t}$
+    \item Если $C_2 = 0$, то $\xi(t) = C_1 e^{\lambda_1 t}$
+    \item Если $C_1, C_2 \neq 0$, то можем поделить соответствующие уравнения на эти константы. Так как каждое из полученных отношений при каждом $t$ совпадает со значением экспоненты, то каждое из этих отношений положительно при каждом $t$. Следовательно, можем возвести каждое из отношений в соответствующие степени и приравнять:
+    \[\left(\frac{\xi}{C_1}\right)^{\lambda_2} = \left(\frac{\eta}{C_2}\right)^{\lambda_1} \implies \eta = C \left\lvert \xi \right\rvert^{\frac{\lambda_2}{\lambda_1}}, \; \; C \in \mathbb{R} \setminus \{0\}\]
+\end{itemize}
+Чтобы приступить к долгожданному рисованию, рассмотрим ещё подслучаи: \\
+\underline{\textbf{Случай 1.1.}} $\lambda_1 < 0 < \lambda_2$. Тогда такая особая точка --- \textbf{седло}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{седло.jpg}
+\end{figure} \leavevmode
+\\
+Понятно, что если обе константы обнуляются одновременно, то имеем фазовую траекторию $(0, 0)$, которую мы как раз и назвали седлом. \\
+В случае, например, обнуления только $C_2$, получаем, что фазовая траектория совпадает с одной из полуосей $\xi$. Более того, $\lambda_1$ у нас отрицательное, а значит, если $C_1 > 0$, то с ростом $t$ мы будем экспоненциально стремиться к нулю справа, а если $C_1 < 0$, то также с ростом $t$ экспоненциально стремимся к нулю слева (всё это легко видеть из выражения для $\xi(t)$, выписанное выше при разборе $C_2 = 0$). Так и получаются две красные фазовые траектории на рисунке, направленные сообразно сказанному. \\
+Случай обнуления только $C_1$ разбирается аналогично --- в результате получаем две синенькие фазовые траектории. \\
+Если же так чудесно получилось, что ни одна из констант не обнулилась, то получаем выражение для $\eta$ через $\xi$, выведенное выше. Отношение $\frac{\lambda_2}{\lambda_1}$ у нас отрицательное, потому получаемые фазовые траектории будут очень похожи на обычную гиперболу. Если $C > 0$, то получаем две ветви, находящиеся в $1$ и $2$ квадрантах, если же $C < 0$, то две ветви, находящиеся во $3$ и $4$ квадрантах. Направление на этих фазовых траекториях по непрерывности продолжается согласно тем направлениям, которые мы уже определили ранее в случаях обнуления каких то констант. \\
+\underline{\textbf{Случай 1.2(a).}} $\lambda_2 > \lambda_1 > 0$. Тогда такая особая точка --- \textbf{неустойчивый узел}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{неустойчивый узел.jpg}
+\end{figure} \leavevmode
+\\
+Теперича обе лямбды у нас положительные, а значит при $t \to +\infty$ как на полуосях $\xi$, так и на полуосях $\eta$ мы будем стремиться к $+\infty$ или $-\infty$, в зависимости от знака соответствующих констант. Отсюда и направления на рисунке. В честь этого, кстати, узел и называется неустойчивым. \\
+Отношение $\frac{\lambda_2}{\lambda_1}$ у нас теперь и вовсе больше единицы, а значит получаться будут, скажем, обобщённые параболы, причём касание будет как бы именно со оью $\xi$, так как, если взять производную у $\eta = C\left\lvert \xi \right\rvert^{\alpha}$, $\alpha > 1$, и посмотреть на её значение в нуле, то получим $0$ (при доопределении $\eta(0) = 0$), откуда и следует требуемое. \\
+Следует запомнить, что, как в этом случае, так и в следующем, при котором будет $\lambda_2 < \lambda_1 < 0$, касание будет происходить к тому направлению, которое соответствует минимальному \textit{по модулю} собственному значению. \\
+Рассматривая $C > 0$ и $C < 0$, получаем соответственно фазовые траектории в $1$, $2$ и $3$, $4$ квадрантах, некоторые из них изображены на рисунке. Направление на этих фазовых траекториях, как и в предыдущем случае, продолжается по непрерывности. \\
+\underline{\textbf{Случай 1.2(b).}} $\lambda_2 < \lambda_1 < 0$. Тогда такая особая точка --- \textbf{устойчивый узел}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.5\linewidth]{устойчивый узел.jpg}
+\end{figure} \leavevmode
+\\
+Анализ полностью аналогичен предыдущему случаю. \\
+\underline{\textbf{Произвольная система координат.}} Давайте немного отвлечемся от основного разбора случаев, и посмотрим, как бы выглядели соответствующие фазовые портреты не в Жордановом базисе, а в некотором произвольном (на рисунке ограничимся устойчивым узлом).
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.6\linewidth]{произвольная ск.jpg}
+\end{figure} \leavevmode
+\\
+Здесь собственное направление $v_1$ соответствует $\lambda_1$, а собственное направление $v_2$ соответствует $\lambda_2$, $\lambda_2 < \lambda_1 < 0$. Они получаются из соответствующих направлений в Жордановом базисе посредством перехода обратно, в исходный базис. Касание всё также происходит к направлению, соответствующему наименьшему по модулю собственному значению, да и параболы по сути такие же, обобщённые, только немного искривлённые в общем случае --- это в сущности результат применения аффинного преобразования для возврата в исходный базис. \\
+Для седла и неустойчивого узла размышления на тему такие же. \\
+\underline{\textbf{Случай 2.}} $\lambda_1, \lambda_2 \in \mathbb{R} \setminus \{0\}$, $\lambda_1 = \lambda_2$, а матрица $A$ --- диагонализируема (есть два собственных вектора, которые отвечают, правда, одному и тому же собственному значению). Тогда такая особая точка --- \textbf{дикритический узел}. \\
+По аналогии с первым случаем, проведём вначале те же выкладки с системой в Жордановом базисе. Тогда у нас получится то же самое в случаях $C_1 = 0$ или $C_2 = 0$ (с точностью до того, что $\lambda_1 = \lambda_2$), а вот если обе константы ненулевые, то получится просто 
+\[\frac{\xi}{\eta} = C\]
+\underline{\textbf{Случай 2(a).}} $\lambda_1 = \lambda_2 < 0$. Тогда такая особая точка --- \textbf{устойчивый дикритический узел}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.4\linewidth]{устойчивый дикритический узел.jpg}
+\end{figure} \leavevmode
+\\
+Анализ происходящего уже совсем простой и почти полностью аналогичен предыдущим случаям, так что он предлагается читателю в качестве лёгкого упражнения для ума. \\
+\underline{\textbf{Случай 2(b).}} $\lambda_1 = \lambda_2 > 0$. Тогда такая особая точка --- \textbf{неустойчивый дикритический узел}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.4\linewidth]{неустойчивый дикритический узел.jpg}
+\end{figure} \leavevmode
+\\
+Анализ почти дословно совпадает с предыдущим случаем. \\
+\underline{\textbf{Случай 3.}} $\lambda_1, \lambda_2 \in \mathbb{R} \setminus \{0\}$, $\lambda_1 = \lambda_2$, а матрица $A$ не является диагонализируемой (есть только один собственный вектор и присоединённый к нему). Тогда такая особая точка --- \textbf{вырожденный узел}. \\
+Несложно видеть, что в Жордановом базисе матрица $A$ имеет вид 
+\[
+\begin{pmatrix}
+    \lambda_1 & 1 \\
+    0 & \lambda_1
+\end{pmatrix}
+\]
+Тогда система \eqref{eq:3} в Жодановом базисе имеет вид 
+\begin{equation*}
+    \begin{cases}
+        \dot{\xi} = \lambda_1 \xi + \eta \\
+        \dot{\eta} = \lambda_1 \eta
+    \end{cases}
+    \implies
+    \begin{cases}
+        \xi(t) = (C_1 + C_2 t) e^{\lambda_1 t} \\
+        \eta(t) = C_2 e^{\lambda_1 t}
+    \end{cases},
+    \; \;
+    C_1, C_2 \in \mathbb{R}
+\end{equation*}
+\begin{itemize}
+    \item Если $C_2 = 0$, то $\xi(t) = C_1 e^{\lambda_1 t}$
+    \item Если $C_2 \neq 0$, то из второго уравнения системы можем выразить $t$:
+    \[t = \frac{1}{\lambda_1} \ln \frac{\eta}{C_2} \implies \xi = \frac{\eta}{\lambda_1} \ln \frac{\eta}{C_2} + C_1 \frac{\eta}{C_2}\]
+\end{itemize}
+\underline{\textbf{Случай 3(a).}} $\lambda_1 = \lambda_2 < 0$. Тогда такая особая точка --- \textbf{устойчивый вырожденный узел}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\linewidth]{устойчивый вырожденный узел.jpg}
+\end{figure} \leavevmode
+\\
+Если в такой график не верится, можно \sout{открыть десмос} проанализировать эту функцию $\xi(\eta)$ так же, как мы это делали на письмаке по матану первого курса, и вы не поверите, но получится такой же эскиз. Причём каждая из ветвей касается оси $\xi$ при подходе к началу координат, что несложно следует из того, что 
+\[\frac{\eta(t)}{\xi(t)} = \frac{1}{t + \frac{C_1}{C_2}} \to +0, \; t \to + \infty\]
+Анализ направлений происходит аналогично предыдущим случаям, не будем в очередной раз подробно на этом останавливаться. \\
+\underline{\textbf{Случай 3(b).}} $\lambda_1 = \lambda_2 > 0$. Тогда такая особая точка --- \textbf{неустойчивый вырожденный узел}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.45\linewidth]{неустойчивый вырожденный узел.jpg}
+\end{figure} \leavevmode
+\\
+Анализ почти дословно совпадает с предыдущим случаем. \\
+\underline{\textbf{Случай 4.}} $\lambda_{1}, \lambda_2 \in \mathbb{C}$, $\lambda_{1, 2} = \alpha \pm i \beta$, $\alpha, \beta \in \mathbb{R}$, $\beta \neq 0$. \\
+Пусть $u = \xi + i \eta$, $\xi, \eta \in \mathbb{R}^2$, --- собственный вектор, отвечающий собственному значению $\lambda = \alpha + i \beta$. Тогда, ясное дело, выполнено равенство $Au = \lambda u$. Распишем его малость подробнее:
+\[A(\xi + i \eta) = (\alpha + i \beta) (\xi + i \eta) \iff 
+\begin{cases}
+    A \xi = \alpha \xi - \beta \eta \\
+    A \eta = \beta \xi + \alpha \eta
+\end{cases}
+\]
+Несложно видеть, что $\xi, \eta \neq 0$. Увидим, что $\xi$ и $\eta$ линейно независимы. В самом деле, если бы от противного существовало $c \in \mathbb{R}$ такое, что $\xi = c \eta$, то 
+\[A(c \eta + i \eta) = (\alpha + i \beta)(c \eta + i \eta) \implies A \eta = \alpha \eta + i \beta \eta \implies i \beta \eta = 0 \implies \beta = 0\]
+Тогда можем со спокойной душой перейти в базис $\{\xi, \eta\}$. Пусть
+\[
+\begin{pmatrix}
+    x \\
+    y
+\end{pmatrix}
+=
+x_1 \xi + y_1 \eta
+\]
+Тогда, с одной стороны,
+\[
+\begin{pmatrix}
+    x \\
+    y
+\end{pmatrix}^{\textbf{.}}
+=
+A 
+\begin{pmatrix}
+    x \\
+    y
+\end{pmatrix}
+=
+A(x_1 \xi + y_1 \eta) = 
+x_1 A \xi + y_1 A \eta =
+\]
+\[= x_1 (\alpha \xi - \beta \eta) + y_1 (\beta \xi + \alpha \eta) = (\alpha x_1 + \beta y_1) \xi + (-\beta x_1 + \alpha y_1) \eta\]
+Но, с другой стороны,
+\[
+\begin{pmatrix}
+    x \\
+    y
+\end{pmatrix}^{\textbf{.}}
+=
+(x_1 \xi + y_1 \eta)^{\textbf{.}} = \dot{x}_1 \xi + \dot{y}_1 \eta
+\]
+Тогда, в силу линейной независимости $\xi$ и $\eta$, получаем вид нашей системы \eqref{eq:3} в базисе $\{\xi, \eta\}$:
+\begin{equation*}
+    \begin{cases}
+        \dot{x}_1 = \alpha x_1 + \beta y_1 \\
+        \dot{y}_1 = -\beta x_1 + \alpha y_1
+    \end{cases}
+\end{equation*}
+Но на этом счастье не заканчивается, выполним ещё и полярную замену:
+\begin{equation*}
+    \begin{cases}
+        x_1 = r \cos \varphi \\
+        y_1 = r \sin \varphi
+    \end{cases}
+\end{equation*}
+Подставляя выражения для $x_1$ и $y_1$ в новый вид нашей системы \eqref{eq:3}, получаем (здесь мы считаем, что $r \neq 0$, так как траекторию, которая является точкой $(0, 0)$, мы, конечно, в любом случае учитываем):
+\begin{equation*}
+    \begin{cases}
+        \dot{r} \cos \varphi - r \dot{\varphi} \sin \varphi = \alpha r \cos \varphi + \beta r \sin \varphi \\
+        \dot{r} \sin \varphi + r \dot{\varphi} \cos \varphi = -\beta r \cos \varphi + \alpha r \sin \varphi
+    \end{cases}
+    \iff 
+    \begin{cases}
+        \dot{r} = \alpha r \\
+        \dot{\varphi} = - \beta
+    \end{cases}
+    \iff
+    \begin{cases}
+        r(t) = r_0 e^{\alpha t} \\
+        \varphi(t) = -\beta t + \varphi_0
+    \end{cases}
+\end{equation*}
+\underline{\textbf{Случай 4.1(a).}} $\alpha < 0$. Тогда такая особая точка --- \textbf{устойчивый фокус}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.64\linewidth]{устойчивый фокус.jpg}
+\end{figure} \leavevmode
+\\
+Коль скоро $t \to +\infty$, наш радиус $r(t) \to 0$, то есть мы закручиваемся. Если $\beta > 0$, закрутка должна происходить по часовой стрелке, иначе против --- так получаем соответствующие направления на траекториях. \\
+\underline{\textbf{Случай 4.1(b).}} $\alpha > 0$. Тогда такая особая точка --- \textbf{неустойчивый фокус}.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.64\linewidth]{неустойчивый фокус.jpg}
+\end{figure} \leavevmode
+\\
+Анализ почти дословно совпадает с предыдущим случаем. \\
+\underline{\textbf{Случай 4.2.}} $\alpha = 0$. Тогда такая особая точка --- \textbf{центр}. \\
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.64\linewidth]{центр.jpg}
+\end{figure} \leavevmode
+\\
+Анализ вновь аналогичен двум предыдущим случаям, не будем подробно на нём останавливаться.
+\section{Первые интегралы}
+Возвращаемся в произвольную размерность и рассматриваем старые добрые автономные системы дифференциальных уравнений:
+\begin{equation} \label{eq:4}
+    \dot{x} = v(x), \; \; v \in C^1(D),
+\end{equation}
+\[D \subset \mathbb{R}^n \text{ --- область}\]
+
+\begin{definition}
+    Функция $F \colon D \to \mathbb{R}$ называется \textbf{первым интегралом} \eqref{eq:4}, если $F$ постоянна на траекториях системы \eqref{eq:4}, то есть 
+    \[\forall x_0 \in D \quad F(g^t(x_0)) = F(x_0) \quad \forall t\]
+    Здесь $t$ берется из области определения решения с начальным условием $x(0) = x_0$.
+\end{definition} \leavevmode
+\\
+Условимся, что $(\cdot,\cdot) \colon \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ --- стандартное скалярное произведение в $\mathbb{R}^n$, то есть 
+\[(x, y) = x_1 y_1 + \ldots + x_n y_n, \quad
+x =
+\begin{pmatrix}
+    x_1 \\
+    \vdots \\
+    x_n
+\end{pmatrix},
+\quad 
+y =
+\begin{pmatrix}
+    y_1 \\
+    \vdots \\
+    y_n
+\end{pmatrix}
+\]
+
+\begin{theorem}[Критерий первого интеграла]
+    Функция $F \in C^1(D)$ является первым интегралом \eqref{eq:4} тогда и только тогда, когда 
+    \[(\nabla F(x), v(x)) = 0 \quad \forall x \in D\]
+    Здесь
+    \[
+    \nabla F(x) = 
+    \begin{pmatrix}
+        \displaystyle \frac{\partial F}{\partial x_1}(x) & \ldots & \displaystyle \frac{\partial F}{\partial x_n}(x)
+    \end{pmatrix}^T,
+    \quad \quad
+    v(x) = 
+    \begin{pmatrix}
+        v_1(x) & \ldots & v_n(x)
+    \end{pmatrix}^T
+    \]
+\end{theorem}
+
+\begin{proof}
+    Перед началом доказательства, установим небольшую лемму:
+    \begin{lemma}
+        Пусть $f \in C^1(D)$. Тогда 
+        \[\frac{d}{dt} f(g^t(x)) = (\nabla f, v) \bigg|_{g^t(x)}\]
+    \end{lemma}
+    \begin{proof}
+        Действительно, 
+        \[\frac{d}{dt} f(g^t(x)) = \sum_{k = 1}^n \frac{\partial f}{\partial y_k} \bigg|_{y = g^t(x)} \cdot \frac{d}{dt} g^t_k(x) = \sum_{k = 1}^n \frac{\partial f}{\partial y_k} \bigg|_{y = g^t(x)} \cdot v_k(g^t(x)) = (\nabla f, v) \bigg|_{g^t(x)}\]
+        Эту производную, посчитанную при $t = 0$, ещё называют \textbf{производной Ли} функции $f$ вдоль векторного поля $v$:
+        \[\mathcal{L}_v f \doteqdot \frac{d}{dt} f(g^t(x)) \bigg|_{t = 0} = (\nabla f(x), v(x))\]
+    \end{proof} \leavevmode
+    \\
+    Теперь вернёмся к доказательству. \\
+    $(\Longrightarrow):$ Пользуясь тем, что $F \in C^1(D)$ является первым интегралом \eqref{eq:4}, и леммой, получаем:
+    \[0 = \frac{d}{dt} F(g^t(x)) = (\nabla F, v) \bigg|_{g^t(x)} \quad \forall t\]
+    Следовательно, в силу произвольного выбора $x \in D$, при $t = 0$ имеем:
+    \[(\nabla F(x), v(x)) = 0 \quad \forall x \in D\]
+    $(\Longleftarrow):$ Пусть 
+    \[(\nabla F(x), v(x)) = 0 \quad \forall x \in D\]
+    Так как для любого $t$ значение $g^t(x) \in D$, то 
+    \[(\nabla F(g^t(x)), v(g^t(x))) = 0 \quad \forall t\]
+    Тогда из леммы вытекает, что
+    \[\frac{d}{dt} F(g^t(x)) = (\nabla F, v) \bigg|_{g^t(x)} = 0 \quad \forall t \implies F(g^t(x)) = F(x) \quad \forall t\]
+    Но $x \in D$ было выбрано произвольно, а значит функция $F$ является первым интегралом \eqref{eq:4}, что и требовалось.
+\end{proof}
+
+\end{document}
