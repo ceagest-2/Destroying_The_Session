@@ -122,7 +122,7 @@
 \begin{enumerate}
     \item $\varnothing, \Omega \in \mathcal{F}$.
     \item Если $A \in \mathcal{F}$, то и $\overline{A} = \Omega \setminus A \in \mathcal{F}$.
-    \item Если $\{A_k\}_{k = 1}^{\infty} \in \mathcal{F}$, то $\displaystyle \bigcup_{k=1}^{\infty} A_k \in \mathcal{F}$ и $\displaystyle \bigcap_{k=1}^{\infty} A_k \in \mathcal{F}$.
+    \item Если $\{A_k\}_{k = 1}^{\infty} \subset \mathcal{F}$, то $\displaystyle \bigcup_{k=1}^{\infty} A_k \in \mathcal{F}$ и $\displaystyle \bigcap_{k=1}^{\infty} A_k \in \mathcal{F}$.
 \end{enumerate}
 На самом деле нетрудно убедиться, что все ранее приведённые примеры алгебр являются сигма-алгебрами.
 \begin{remark}
@@ -135,7 +135,7 @@
     Причём пара $(\Omega, \mathcal{F})$ называется измеримым пространством, а $\mathbb{P} \colon \mathcal{F} \to [0, 1]$ обладает свойствами:
     \begin{enumerate}
         \item $\mathbb{P}(\varnothing) = 0$ и $\mathbb{P}(\Omega) = 1$.
-        \item $\mathbb{P}\left(\displaystyle \coprod_{k \in I} A_k\right) = \displaystyle \sum_{k \in I} \mathbb{P}(A_k)$ --- счётная аддитивность, где $\coprod$ --- дизъюнктное объединение, а $I$ --- конечное или счётное множество индексов.
+        \item $\mathbb{P}\left(\displaystyle  \bigsqcup_{k \in I} A_k\right) = \displaystyle \sum_{k \in I} \mathbb{P}(A_k)$ --- счётная аддитивность, где $\bigsqcup$ --- дизъюнктное объединение, а $I$ --- конечное или счётное множество индексов.
     \end{enumerate}
 \end{definition}
 
