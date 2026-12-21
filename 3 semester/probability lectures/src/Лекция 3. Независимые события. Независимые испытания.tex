@@ -74,7 +74,7 @@
 
 \begin{example} \label{ex:1.2}
     Пусть есть колода из $36$ карт: $4$ масти по $9$ карт. Мы наудачу вытягиваем из неё одну карту. Рассмотрим два события:
-    \[A =\left\{\text{вытащили пики}\right\}, \; \; B = \left\{\text{вытащили даму}\right\}\]
+    \[A =\left\{\text{вытащили даму}\right\}, \; \; B = \left\{\text{вытащили пики}\right\}\]
     Увидим, что они независимы. Действительно, в силу однородности ВП по классическому определению вероятности:
     \[P(A) = \frac{4}{36} = \frac{1}{9}, \; \; P(B) = \frac{9}{36} = \frac{1}{4}, \; \; P(AB) = \frac{1}{36} \implies\]
     \[\implies P(AB) = \frac{1}{36} = \frac{1}{9} \cdot \frac{1}{4} = P(A) \cdot P(B)\]
@@ -183,8 +183,8 @@
 \[\widehat{A} = \{(\omega_{i_1}^1, \omega_{i_2}^2, \ldots, \omega_{i_n}^n) \; | \; \omega_{i_1}^1 \in A, \; \omega_{i_2}^2, \omega_{i_3}^3, \ldots, \omega_{i_n}^n \text{ --- любые}\}\]
 \[\widehat{B} = \{(\omega_{i_1}^1, \omega_{i_2}^2, \ldots, \omega_{i_n}^n) \; | \; \omega_{i_2}^2 \in B, \; \omega_{i_1}^1, \omega_{i_3}^3, \ldots, \omega_{i_n}^n \text{ --- любые}\}\]
 Тогда:
-\[P(\widehat{A}) = \sum_{\widehat{\omega}_{i_1 \ldots i_n} \in \widehat{A}} \widehat{p}_{i_1 \ldots i_n} = \underbrace{\left(\sum_{i_1 = 1}^{N_1} p_{i_1}^1\right)}_{P(A)} \cdot \underbrace{\left(\sum_{i_2 = 1}^{N_2} p_{i_2}^2\right)}_{1} \cdot \ldots \cdot \underbrace{\left(\sum_{i_n = 1}^{N_n} p_{i_n}^n\right)}_{1} = P(A)\]
-\[P(\widehat{B}) = \sum_{\widehat{\omega}_{i_1 \ldots i_n} \in \widehat{B}} \widehat{p}_{i_1 \ldots i_n} = \underbrace{\left(\sum_{i_1 = 1}^{N_1} p_{i_1}^1\right)}_{1} \cdot \underbrace{\left(\sum_{i_2 = 1}^{N_2} p_{i_2}^2\right)}_{P(B)} \cdot \ldots \cdot \underbrace{\left(\sum_{i_n = 1}^{N_n} p_{i_n}^n\right)}_{1} = P(B)\]
+\[P(\widehat{A}) = \sum_{\widehat{\omega}_{i_1 \ldots i_n} \in \widehat{A}} \widehat{p}_{i_1 \ldots i_n} = \underbrace{\left(\sum_{i_1: \omega_{i_1}^1 \in A} p_{i_1}^1\right)}_{P(A)} \cdot \underbrace{\left(\sum_{i_2 = 1}^{N_2} p_{i_2}^2\right)}_{1} \cdot \ldots \cdot \underbrace{\left(\sum_{i_n = 1}^{N_n} p_{i_n}^n\right)}_{1} = P(A)\]
+\[P(\widehat{B}) = \sum_{\widehat{\omega}_{i_1 \ldots i_n} \in \widehat{B}} \widehat{p}_{i_1 \ldots i_n} = \underbrace{\left(\sum_{i_1 = 1}^{N_1} p_{i_1}^1\right)}_{1} \cdot \underbrace{\left(\sum_{i_2: \omega_{i_2}^2 \in B} p_{i_2}^2\right)}_{P(B)} \cdot \ldots \cdot \underbrace{\left(\sum_{i_n = 1}^{N_n} p_{i_n}^n\right)}_{1} = P(B)\]
 При этом, по аналогии с выкладками выше, легко убедиться, что $P(\widehat{A} \widehat{B}) = P(\widehat{A}) \cdot P(\widehat{B})$.
 
 \begin{example}[Схема Бернулли]
