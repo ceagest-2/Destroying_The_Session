@@ -74,7 +74,7 @@ C прошлой лекции нам известно, что для попар�
 \[\mathbb{P}_{\xi\eta} = \left\lVert P_{\xi\eta}(k, j) \right\rVert, \text{ где } P_{\xi\eta}(k, j) := P(\xi = x_k, \eta = y_j)\]
 Не забываем, что $\xi$ по нашему соглашению принимает значения $(x_1, \ldots, x_m)$, а $\eta \sim (y_1, \ldots, y_n)$. 
 Зная эту матрицу, мы всегда можем посчитать вероятность попадания вектора $(\xi, \eta)$ в множество $M$
-\[P((\xi, \eta) \in M) = \sum_{k, j: (x_k, y_j) \in M} P_{\xi\eta}(k, j) \quad \forall M \in \mathbb{R}^2\]
+\[P((\xi, \eta) \in M) = \sum_{k, j: (x_k, y_j) \in M} P_{\xi\eta}(k, j) \quad \forall M \subset \mathbb{R}^2\]
 У одной случайной величины главные характеристики --- это её математическое ожидание (где примерно живёт св) и 
 дисперсия (её корень даёт нам разброс значений). Для пары же случайных величин основной характеристикой будет ковариация.
 
@@ -120,7 +120,7 @@ C прошлой лекции нам известно, что для попар�
 \begin{example}
     Контрпример (когда ковариация равна нулю, но случайные величины зависимы):
     \[\Omega = \{0, \frac{\pi}{2}, \pi\}, \quad \xi(\omega) = \sin \omega, \quad \eta(\omega) = \cos \omega\]
-    \[\Cov(\xi, \eta) = E\left(\left(\sin \omega - \frac{1}{6}\right)\cos \omega\right) = 0\]
+    \[\Cov(\xi, \eta) = E\left(\left(\sin \omega - \frac{1}{3}\right)\cos \omega\right) = 0\]
     Но в то же время $\xi$ и $\eta$ зависимы, так как $\xi^2 + \eta^2 = 1$.
 \end{example} \leavevmode
 \\
