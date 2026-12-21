@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+\usepackage{dsfont}
+\usepackage{ulem}
+\usetikzlibrary{positioning, arrows.meta}
+
+\DeclareMathOperator{\sqe}{SQE}
+
+\newcommand{\lectureNumber}{12}
+\newcommand{\lectureTitle}{Функция распределения случайной величины. Плотность распределения вероятностей}
+\newcommand{\courseName}{Теория вероятностей}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{В барашке Шоне нет реплик(((}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Широков М.Е. <3\par}
+    {\large Автор: \href{t.me/sol_m_07}{Соля} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Связь между интегралом Лебега и интегралом Римана}
+
+На прошлой лекции мы уже успели ввести интеграл Лебега (а точнее математическое ожидание $\mathcal{F}$-измеримой случайной величины $\xi$ через него):
+\[E(\xi) = \int_{\Omega} \xi(\omega) \, \mathbb{P}(d\omega)\]
+На самом деле, между интегралом Лебега и интегралом Римана существует тесная связь. 
+В частности, если $\Omega = [0, 1]$, $\mathcal{F} = \mathcal{B}([0, 1])$, $\mathbb{P} = \mathbb{P}_L$ и $\displaystyle \int_{0}^{1} \xi(\omega) \, d\omega$ существует, то
+\[\int_{0}^{1} \xi(\omega) \, d\omega = \int_{[0, 1]} \xi(\omega) \, \mathbb{P}_L(d\omega)\]
+Если отойти от нашего определения интеграла Лебега и рассмотреть более общий случай (например определение из книжки М. Рида и Б. Саймона), то можно показать, что интеграл Лебега является ``обобщением'' интеграла Римана. 
+Действительно, если вспомнить идею интеграла Римана, то мы находим площадь под графиком функции, разбивая всё на вертикальные полоски. В интеграле Лебега мы считаем ту же площадь, но разбиваем её на горизонтальные полоски:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{РиманЛебег.png}
+\end{figure} \leavevmode
+\\
+На самом деле, это сильно расширяет наши возможности. В интеграле Римана мы обязаны потребовать какую-то метрику на $\Omega$ (оси $x$), чтобы далее использовать близость точек. 
+В интеграле Лебега никакой метрики на $\Omega$ не требуется, так как разлиновываем мы уже не ось $x$, а ось $y$, которая всегда является числовой осью.
+\begin{example}[Интегрирование функции Дирихле]
+  Мы уже знаем, что нельзя взять интеграл Римана от функции Дирихле:
+  \[D(x) = \begin{cases}
+    1, & x \in \mathbb{Q} \\
+    0, & x \in \mathbb{R} \setminus \mathbb{Q}
+  \end{cases}\]
+  Но это же простая $\mathcal{F}$-измеримая функция, следовательно, 
+  \[\int_{[0, 1]}D(x) \, \mathbb{P}_L(dx) = 1 \cdot \mathbb{P}_L(\mathbb{Q}) + 0 \cdot \mathbb{P}_L(\mathbb{R} \setminus \mathbb{Q}) = 1 \cdot 0 + 0 \cdot 1 = 0\]
+\end{example}
+
+\section{Функция распределения случайной величины}
+
+\begin{definition}
+  Функцией распределения случайной величины $\xi$ называется функция $F_{\xi}(x)$, определяемая следующим образом:
+  \[F_{\xi}(x) = P(\xi < x) = \mathbb{P}(\{\omega \in \Omega \ | \ \xi(\omega) \leq x\})\]
+\end{definition}
+
+\begin{remark}
+  Если вспомнить определение $\mathcal{F}$-измеримой случайной величины, то сразу станет очевидно следующее:
+  \[D(F_{\xi}) = \mathbb{R} \iff \xi \text{ --- } \mathcal{F} \text{-измерима}\]
+\end{remark}
+
+\begin{remark}
+  Функция распределения на самом деле позволит нам определять вероятность 
+  \[P(\xi \in M \subset \mathbb{R})\]
+  через функцию распределения. В случае лучей или полуинтервалов это делается очень просто:
+  \[P(\xi \in (-\infty, a]) = F_{\xi}(a)\]
+  \[P(\xi \in (a, b]) = F_{\xi}(b) - F_{\xi}(a)\]
+  В остальном на самом деле это тоже возможно выразить, но уже более сложно.
+\end{remark}
+
+\subsection{Свойства функции распределения случайной величины} 
+
+\paragraph{1. Монотонность}
+$F_{\xi}$ не убывает на $\mathbb{R}$
+\[x < y \implies F_{\xi}(x) \leq F_{\xi}(y)\]
+Действительно, если $x < y$, то $\{\omega \in \Omega \ | \ \xi(\omega) \leq x\} \subseteq \{\omega \in \Omega \ | \ \xi(\omega) \leq y\}$. \\
+Но вот ещё одна простая мысль:
+\[\forall A, B \ (A \subseteq B) \ \hookrightarrow \ \mathbb{P}(A) \leq \mathbb{P}(B) = \mathbb{P}(A) + \mathbb{P}(B \setminus A)\]
+Тогда мы зыключаем, что
+\[\mathbb{P}(\{\omega \in \Omega \ | \ \xi(\omega) \leq x\}) \leq \mathbb{P}(\{\omega \in \Omega \ | \ \xi(\omega) \leq y\})\]
+\paragraph{2. Разрывы + непрерывность справа}
+Функция распределения $F_{\xi}(x)$ может иметь разрывы только первого рода + их число не более чем счётно (об этом мы знаем из матана). Более того, 
+\[F_{\xi}(a) = \lim_{x \to a + 0} F_{\xi}(x) \quad \forall a \in \mathbb{R}\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Разрыв первого рода.png}
+\end{figure} \leavevmode
+\\
+В случае разрыва мы как раз можем вычислить положительную вероятность того, что случайная величина $\xi$ примет значение в точке разрыва:
+\[\mathbb{P}(\xi = a) = F_{\xi}(a) - \lim_{x \to a - 0} F_{\xi}(x) = \varDelta_{\xi}(a) > 0\]
+\paragraph{3. Краевые значения}
+\[\lim_{x \to -\infty} F_{\xi}(x) = 0, \quad \lim_{x \to +\infty} F_{\xi}(x) = 1\]
+\begin{remark}
+  Теперь, когда мы определили вероятность попасть в точку как $\varDelta_{\xi}(x)$, можно дополнить замечание 2.2 более интересными примерами:
+  \[P(\xi \in [a, b]) = F_{\xi}(b) - F_{\xi}(a) + \varDelta_{\xi}(a) = F_{\xi}(b) - F_{\xi}(a - 0)\]
+  \[P(\xi \in (-\infty, c]) = 1 - F_{\xi}(c) + \varDelta_{\xi}(c) = 1 - F_{\xi}(c - 0)\]
+\end{remark} \leavevmode
+\\
+Давайте для закрепления посмотрим графики функций распределения для некоторых случайных величин:
+\begin{example}
+  Пусть $\xi$ --- дискретная случайная величина.
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{ФР дискретная СВ.png}
+  \end{figure}
+\end{example}
+\begin{example}
+  Меньше слов --- больше графиков:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{ФР квадратичная СВ.png}
+  \end{figure}
+\end{example}
+\begin{definition}
+  Случайные величины $\xi$ и $\eta$ называются \textbf{стохастически эквивалентными}, если
+  \[F_{\xi}(x) = F_{\eta}(x) \quad \forall x \in \mathbb{R}\]
+\end{definition}
+\begin{example}
+  Теперь посмотрим на графики функций распределения для двух случайных величин, которые являются стохастически эквивалентными:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{ФР равномерно распределённая СВ.png}
+  \end{figure}
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{ФР треугольная СВ.png}
+  \end{figure} \leavevmode
+  \\
+  Казалось бы, нет никакого смысла рассматривать случайные величины с одинаковой функцией распределения. 
+  Мы же всё равно не можем отличить их друг от друга, просто запуская рулетку и получая значения случайных величин. 
+  Но на самом деле, если мы захотим рассмотреть их совместное распределение с другими случайными величинами, то тут уже будет разница. 
+  Возьмём даже третью случайную величину 
+  \[\gamma(\omega) = \begin{cases}
+    1, & \omega \in [0, 0.5] \\
+    0, & \omega \in (0.5, 1]
+  \end{cases}\]
+  Вместо совместного распределения просто посмотрим на $\xi \cdot \gamma$ и $\eta \cdot \gamma$:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{ФР стох эквив СВ.png}
+  \end{figure}
+\end{example}
+
+\section{Плотность распределения вероятностей}
+
+\begin{definition}
+  Случайная величина $\xi$ называется \textbf{абсолютно непрерывной}, если существует такая неотрицательная борелевская функция $p_{\xi}$, 
+  называемая \textbf{плотностью распределения вероятностей}, что
+  \[F_{\xi}(x) = \int_{-\infty}^{x} p_{\xi}(t) \, dt \quad \forall x \in \mathbb{R}\]
+  Причём выполняется условие нормировки:
+  \[\int_{-\infty}^{+\infty} p_{\xi}(t) \, dt = 1\]
+\end{definition}
+\begin{lemma}[Необходимое условие существования плотности]
+  Если случайная величина $\xi$ имеет плотность распределения вероятностей $p_{\xi}$, 
+  то $F_{\xi}(x)$ непрерывна на $\mathbb{R}$.
+\end{lemma}
+\begin{remark}
+  Случайная величина, которая не имеет плотности, была показана в примере 2.1. 
+  Впрочем, любая дискретная случайная величина не имеет плотности, так как её функция распределения имеет разрывы.
+\end{remark}
+\begin{lemma}[Достаточное условие существования плотности]
+  Если функция распределения случайной величины $\xi$ непрерывна на $\mathbb{R}$ и $F_{\xi}'$ кусочно-непрерывна, то
+  \[\exists p_{\xi}(t) = F'_{\xi}(t) \quad \left(\text{где существует } F_{\xi}'\right)\]
+\end{lemma}
+\begin{remark}
+  В общем, нам вообще неважно как доопределять $p_{\xi}$ в точках, где $F_{\xi}'$ не существует.
+  Плотность всё равно будет фигурировать только под интегралом, поэтому множество лебеговой меры ноль не будет иметь значения.
+\end{remark}
+\begin{example}
+  Пусть $\xi$ --- равномерно распределённая случайная величина.
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Плотность равномерно распределённая СВ.png}
+  \end{figure}
+\end{example}
+\begin{example}
+  Пусть $\xi(\omega) = \omega^2$. Тогда 
+  \[F_{\xi}(x) = 
+  \begin{cases}
+    0, & x < 0 \\
+    \sqrt{x}, & 0 \leq x < 1 \\
+    1, & x \geq 1
+  \end{cases} 
+  \implies 
+  p_{\xi}(x) = 
+  \begin{cases}
+    0, & x < 0 \\
+    \frac{1}{2\sqrt{x}}, & 0 < x < 1 \\
+    0, & x \geq 1
+  \end{cases}\]
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Плотность квадратичная СВ.png}
+  \end{figure} \leavevmode
+  \\
+  Как вы можете заметить, в точке $x = 0$ производная функции распределения не существует, поэтому мы доопределяем плотность в этой точке как $p_{\xi}(0) = 0$. 
+  Точки на границах нашей кусочной функции можно относить к любой из соседних частей, так как это не повлияет на интеграл.
+\end{example}
+\begin{example}[Экспоненциальное распределение]
+  Экпоненциальное (показательное) распределение описывает ``время жизни'' в системе без старения, выход которой из строя связан исключительно с ``внешним воздействием''.
+  Среднее время жизни в такой системе равно $\displaystyle \frac{1}{\lambda}$.
+  \[F_{\tau_\lambda}(x) = 
+  \begin{cases}
+    1 - e^{-\lambda x}, & x \geq 0 \\
+    0, & x < 0
+  \end{cases} 
+  \quad \quad
+  p_{\tau_\lambda}(x) = 
+  \begin{cases}
+    \lambda e^{-\lambda x}, & x \geq 0 \\
+    0, & x < 0
+  \end{cases}\]
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Экспоненциальное распределение.png}
+  \end{figure}
+\end{example}
+\begin{example}[Нормальное распределение]
+  Нормальное распределение является одним из самых важных распределений в теории вероятностей. Это тот самый Гауссовский колпак. 
+  Функция распреления не задаётся аналитически, а вот плотность распределения задаётся:
+  \[p_{\xi}(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-a}{\sigma}\right)^2}\]
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Нормальное распределение.png}
+  \end{figure}
+  Наперёд можем сказать, что 
+  \[E(\xi) = a \ \text{ и } \ D(\xi) = \sigma^2\]
+\end{example}
+\begin{lemma}
+  Если случайная величина $\xi$ имеет плотность распределения вероятностей $p_{\xi}$, то для любого борелевского множества $B \subset \mathbb{R}$ выполняется:
+  \[P(\xi \in B) = \int_{B} p_{\xi}(x) \, dx\]
+\end{lemma}
+\begin{remark}[Смысл плотности]
+  Почему вообще это называется плотностью распределения вероятностей? Давайте посмотрим на график плотности:
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Смысл плотности.png}
+  \end{figure} \leavevmode
+  \\
+  По плотности буквально можно понять, где сконцентрирована вероятность. 
+  Чем выше график плотности в какой-то точке, тем выше вероятность того, что случайная величина примет значение около этой точки.
+\end{remark}
+\begin{lemma}[Математическое ожидание через плотность распределения вероятностей]
+  Если случайная величина $\xi$ имеет плотность распределения вероятностей $p_{\xi}$, то
+  \[E(\xi) = \int_{-\infty}^{+\infty} x p_{\xi}(x) \, dx\]
+  Более того, если $g(x)$ --- борелевская функция, то
+  \[E(g(\xi)) = \int_{-\infty}^{+\infty} g(x) p_{\xi}(x) \, dx\]
+\end{lemma}
+\begin{remark}
+  Если вам последнее выражение что-то напомнило, то вы правы. Это аналог формулы из дискретного случая:
+  \[E(g(\xi)) = \sum_{i = 1}^{m} g(x_i) P(\xi = x_i)\]
+\end{remark}
+\begin{consequence}
+  Если случайная величина $\xi$ имеет плотность распределения вероятностей $p_{\xi}$, то дисперсия случайной величины $\xi$ вычисляется по формуле:
+  \[D(\xi) = E(\xi^2) - (E(\xi))^2 = \int_{-\infty}^{+\infty} x^2 p_{\xi}(x) \, dx - \left(\int_{-\infty}^{+\infty} x p_{\xi}(x) \, dx\right)^2\]
+\end{consequence}
+\begin{remark}
+  Вы уже заметили, что мы везде используем интеграл Римана. На самом деле, ещё в определении 3.1 в так называемой ``высокой математике'' используется интеграл Лебега:
+  \[F_{\xi}(x) = \int_{(-\infty, x]} p_{\xi}(t) \, \mathbb{P}_L(dt)\]
+  Однако предлагается смело заявлять, что во всех используемых нами примерах интеграл Римана существует и совпадает с интегралом Лебега.
+\end{remark}
+\begin{example}[Распределение Коши]
+  Распределение Коши является примером абсолютно непрерывной случайной величины, которая не имеет математического ожидания. 
+  Какой вообще смысл случайной величины? Представьте, что вы из точки вне прямой пускаете на неё лучи под углом $\omega \in \left(\displaystyle - \frac{\pi}{2}, \frac{\pi}{2}\right)$ (угол отмеряется от нормали к прямой).
+  Тогда случайная величина $\xi$ --- это точка попадания луча на прямую.
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Распределение Коши смысл.png}
+  \end{figure}
+  \[F_{\xi}(x) = \frac{1}{2} + \frac{1}{\pi} \arctan(x)\]
+  \[p_{\xi}(x) = \frac{1}{\pi(1 + x^2)}\]
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Распределение Коши.png}
+  \end{figure} \leavevmode
+  \\
+  Действительно, если попытаться вычислить математическое ожидание через плотность распределения вероятностей, то мы получим:
+  \[E(\xi) = \int_{-\infty}^{+\infty} x p_{\xi}(x) \, dx = \frac{1}{\pi} \int_{-\infty}^{+\infty} \frac{x}{1 + x^2} \, dx\]
+  Но интеграл $\displaystyle \int_{-\infty}^{+\infty} \frac{x}{1 + x^2} \, dx$ расходится.
+\end{example}
+
+\section{Эпохальный тех закончился. Давайте ещё одну картинку}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\linewidth]{Барашек Шон.jpg}
+\end{figure}
+
+\end{document}
