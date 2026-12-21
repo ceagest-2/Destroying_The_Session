@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\input{packages.tex}
+\usepackage{dsfont}
+\usepackage{ulem}
+\usetikzlibrary{positioning, arrows.meta}
+
+\DeclareMathOperator{\sqe}{SQE}
+
+\newcommand{\lectureNumber}{5}
+\newcommand{\lectureTitle}{Свойства математического ожидания. Дисперсия и её свойства. Независимые случайные величины}
+\newcommand{\courseName}{Теория вероятностей}
+\newcommand{\semester}{3 семестр, 2026/2027 уч. год}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Вот это воспитание!}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{15pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=blue!70!black,
+    filecolor=blue!70!black,
+    urlcolor=blue!70!black,
+}
+
+\begin{document}
+
+
+\begin{titlepage}
+    \centering
+    
+    {\large Московский физико-технический институт \par}
+    {\large Высшая школа программной инженерии \par}
+    \vspace{2cm}
+
+    {\Large \textbf{\courseName} \par}
+    {\large \semester \par}
+    
+    \vspace*{\fill}
+
+    {\Huge \textbf{Лекция \lectureNumber} \par}
+    {\Huge \textbf{\lectureTitle} \par}
+    
+    \vspace*{\fill}
+    
+    {\large Лектор: Широков М.Е. <3\par}
+    {\large Автор: \href{t.me/sol_m_07}{Соля} \par}
+
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Свойства математического ожидания}
+
+Для начала вспомним, что
+\[E(\xi) := \sum_{i = 1}^{N(\Omega)} p_i \cdot \xi(\omega_i) = \sum_{k = 1}^{m} P_{\xi}(k) \cdot x_k\]
+
+\subsection{Свойства математического ожидания}
+
+\begin{enumerate}
+    \item Линейность: $E(a\xi + b\eta) = aE(\xi) + bE(\eta)$, где $a, b$ -- константы.
+    \item Неотрицательность: если $\xi \geq 0$, то $E(\xi) \geq 0$.
+    \item Монотонность: если $\xi \leq \eta$, то $E(\xi) \leq E(\eta)$.
+    \item КБШ: $\left\lvert E(\xi\eta) \right\rvert \leq \sqrt{E(\xi^2)E(\eta^2)}$.
+\end{enumerate}
+\begin{proof}
+  Пункты 1 и 2 следуют из теоретической формулы математического ожидания:
+  \[E(a\xi + b\eta) = \sum_{i = 1}^{N(\Omega)} p_i \cdot (a\xi(\omega_i) + b\eta(\omega_i)) = a\sum_{i = 1}^{N(\Omega)} p_i \cdot \xi(\omega_i) + b\sum_{i = 1}^{N(\Omega)} p_i \cdot \eta(\omega_i) = aE(\xi) + bE(\eta)\]
+  \[\xi(\omega_i) \geq 0 \ \forall i \implies E(\xi) \geq 0 \text{ (все слагаемые неотрицательны)}\]
+  Пункт 3 следует из пунктов 1 и 2:
+  \[\xi(\omega_i) \leq \eta(\omega_i) \ \forall i \implies \eta(\omega_i) - \xi(\omega_i) \geq 0 \ \forall i \implies E(\eta - \xi) \geq 0 \implies E(\eta) - E(\xi) \geq 0 \implies E(\xi) \leq E(\eta)\]
+  Пункт 4 доказывается через обычное неравенство Коши-Буняковского-Шварца. Воспользуемся версией Коши:
+    \[\left\lvert \sum_{i = 1}^{n}a_ib_i \right\rvert \leq \sqrt{\left(\sum_{i = 1}^{n}a_i^2\right)\left(\sum_{i = 1}^{n}b_i^2\right)}\]
+    \[\left\lvert E(\xi\eta) \right\rvert = \left\lvert \sum_{i = 1}^{N(\Omega)} (\sqrt{p_i} \cdot \xi(\omega_i))(\sqrt{p_i} \cdot \eta(\omega_i)) \right\rvert \leq \sqrt{\left(\sum_{i = 1}^{N(\Omega)} p_i \cdot \xi^2(\omega_i)\right) \left(\sum_{i = 1}^{N(\Omega)} p_i \cdot \eta^2(\omega_i)\right)} = \sqrt{E(\xi^2)E(\eta^2)}\]
+\end{proof}
+\begin{remark}
+  А помните, в каком случае достигается равенство в КБШ? В случае коллинеарности векторов $a$ и $b$. Давайте заметим, что это просто значит, что
+  \[\left\lvert E(\xi\eta) \right\rvert = \sqrt{E(\xi^2)E(\eta^2)} \iff \exists c \in \mathbb{R} \ \forall i \ \hookrightarrow \ \sqrt{p_i} \cdot \xi(\omega_i) = c \cdot \sqrt{p_i} \cdot \eta(\omega_i)\]
+  Мы вправе были изначально оставить $\omega_i$ с положительными вероятностями, следовательно, мы можем сократить $\sqrt{p_i}$ и получить
+  \[\left\lvert E(\xi\eta) \right\rvert = \sqrt{E(\xi^2)E(\eta^2)} \iff \exists c \in \mathbb{R} \ \forall i \ \hookrightarrow \ \xi(\omega_i) = c \cdot \eta(\omega_i)\]
+  Или ещё проще:
+  \[\left\lvert E(\xi\eta) \right\rvert = \sqrt{E(\xi^2)E(\eta^2)} \iff \exists c \in \mathbb{R} : \ \xi = c \cdot \eta\]
+\end{remark}
+
+\subsection{Математическое ожидание индикаторной случайной величины}
+
+\begin{definition}
+  Пусть $A \subseteq \Omega$ --- событие. Индикаторной случайной величиной события $A$ называется:
+  \[\mathds{1}_A(\omega) = \begin{cases}
+    1, & \omega \in A \\
+    0, & \omega \notin A
+  \end{cases}\]
+\end{definition}
+\begin{remark}
+  У индикаторной случайной величины очень простое распределение вероятностей:
+  \[P(\mathds{1}_A = 1) = P(A), \quad P(\mathds{1}_A = 0) = 1 - P(A)\]
+  Поэтому, считая математическое ожидание индикаторной случайной величины, мы получаем:
+  \[E(\mathds{1}_A) = 1 \cdot P(A) + 0 \cdot (1 - P(A)) = P(A)\]
+\end{remark}
+\begin{example}
+  Посчитаем математическое ожидание биномиальной случайной величины $\beta_n^p$. Напомним, что $\beta_n^p$ --- это количество успехов в $n$ независимых испытаниях Бернулли с вероятностью успеха $p$.
+  \renewcommand{\arraystretch}{2.2}
+  \begin{table}[h]
+  \centering
+  \begin{tabular}{|*{7}{>{\centering\arraybackslash}m{2cm}|}}
+  \hline
+  $\beta_n^p$      & $0$ & $1$ & $\ldots$ & $k$ & $\ldots$ & $n$ \\
+  \hline
+  $P(\beta_n^p)$   & $q^n$ & $n p q^{n-1}$ & $\ldots$ & $\displaystyle \binom{n}{k} p^k q^{n-k}$ & $\ldots$ & $p^n$ \\
+  \hline
+  \end{tabular}
+  \end{table} \leavevmode
+  \\
+  Представим $\beta_n^p$ как сумму индикаторных случайных величин $\xi_k := \mathds{1}_{A_k}$, где $A_k$ --- событие, состоящее в том, что $k$-е испытание Бернулли является успехом.
+  \[\beta_n^p = \sum_{k = 1}^{n} \xi_k\]
+  Так как $\xi_k$ --- индикаторные случайные величины, то $E(\xi_k) = P(A_k) = p$. Тогда, используя линейность математического ожидания, получаем:
+  \[E(\beta_n^p) = E\left(\sum_{k = 1}^{n} \xi_k\right) = \sum_{k = 1}^{n} E(\xi_k) = \sum_{k = 1}^{n} p = np\] 
+\end{example}
+
+\section{Дисперсия}
+
+У нас уже есть одна замечательная характеристика случайной величины. С помощью неё мы понимаем, где находится центр распределения случайной величины. 
+Но нам хотелось бы ещё понять, насколько сильно случайная величина отклоняется от своего центра. Для этого мы введём ещё одну характеристику случайной величины.
+\begin{definition}
+  Пусть $\xi$ --- случайная величина, имеющая конечное математическое ожидание $E(\xi)$. Тогда дисперсией случайной величины $\xi$ называется:
+  \[D(\xi) = E((\xi - E(\xi))^2)\]
+\end{definition}
+\begin{definition}
+  Стандартным отклонением случайной величины $\xi$ называется:
+  \[\sigma(\xi) = \sqrt{D(\xi)}\]
+\end{definition}
+\begin{definition}
+  Пусть $\xi$ --- случайная величина, имеющая конечное математическое ожидание $E(\xi)$. Тогда центровкой случайной величины $\xi$ называется:
+  \[\xi_c = \xi - E(\xi)\]
+  Тогда дисперсия случайной величины $\xi$ может быть записана как:
+  \[D(\xi) = E(\xi_c^2)\]
+\end{definition}
+\begin{remark}
+  Чем неудобна дисперсия? Тем, что она измеряется в квадрате единиц измерения случайной величины. 
+  Например, если $\xi$ измеряется в метрах, то $D(\xi)$ измеряется в квадратных метрах. 
+  Поэтому мы ввели стандартное отклонение, которое измеряется в тех же единицах, что и сама случайная величина.
+\end{remark}
+\begin{lemma}
+  Определение дисперсии конечно классное, но для вычислений оно не очень удобно. Поэтому мы выведем ещё одну формулу для дисперсии:
+  \[D(\xi) = E(\xi^2) - (E(\xi))^2\]
+\end{lemma}
+\begin{proof}
+  \[D(\xi) = E((\xi - E(\xi))^2) = E(\xi^2 - 2\xi E(\xi) + (E(\xi))^2) = E(\xi^2) - 2E(\xi)E(\xi) + (E(\xi))^2 = E(\xi^2) - (E(\xi))^2\]
+  Когда будете анализировать выкладки выше, не забывайте, что $E(\xi)$ --- константа, поэтому $E(E(\xi)) = E(\xi)$.
+\end{proof}
+
+\subsection{Свойства дисперсии}
+
+\begin{enumerate}
+  \item $D(\xi) \geq 0$ и $D(\xi) = 0 \iff \exists c \in \mathbb{R} : \ \xi \equiv c$
+  \item $D(c \cdot \xi) = c^2 \cdot D(\xi)$ и $\sigma(c \cdot \xi) = |c| \cdot \sigma(\xi)$
+  \item Между $D(\xi + \eta)$ и $D(\xi) + D(\eta)$ может быть любой знак (>, <, =).
+\end{enumerate}
+\begin{proof}
+  Первая часть пункта 1 следует из определения дисперсии, так как $(\xi - E(\xi))^2 \geq 0$. Вторая часть поинтереснее:
+  \[E((\xi - a)^2) = \sum_{i = 1}^{N(\Omega)} p_i \cdot (\xi(\omega_i) - a)^2\]
+  Все $p_i$ положительны, а $(\xi(\omega_i) - a)^2$ неотрицательны. 
+  Тогда равенство математического ожидания нулю эквивалентно тому, что $(\xi(\omega_i) - a)^2 = 0 \ \forall i$, что эквивалентно $\xi(\omega_i) = a \ \forall i$. 
+  Константу $a$ мы использовали, чтобы абстрагироваться от математического ожидания. \\ \\
+  Пункт 2 достаточно прост:
+  \[D(c \cdot \xi) = E((c \cdot \xi - E(c \cdot \xi))^2) = E((c \cdot \xi - c \cdot E(\xi))^2) = E(c^2 \cdot (\xi - E(\xi))^2) = c^2 \cdot E((\xi - E(\xi))^2) = c^2 \cdot D(\xi)\]
+  \[\sigma(c \cdot \xi) = \sqrt{D(c \cdot \xi)} = \sqrt{c^2 \cdot D(\xi)} = |c| \cdot \sqrt{D(\xi)} = |c| \cdot \sigma(\xi)\]
+  В пункте 3 важно уметь приводить примеры на все знаки. Равенство нас заинтересует чуть позже, а пока приведём примеры на < и >:
+  \begin{itemize}
+    \item Пусть $D(\xi) > 0$ и $\eta = -\xi$. Тогда $D(\xi + \eta) = D(0) = 0 < D(\xi) + D(\eta) = 2 D(\xi)$.
+    \item Пусть $D(\xi) > 0$ и $\eta = \xi$. Тогда $D(\xi + \eta) = 4 D(\xi) > D(\xi) + D(\eta) = 2 D(\xi)$.
+  \end{itemize}
+\end{proof}
+
+\begin{example}
+    Давайте найдём дисперсию и среднее квадратичное отклонение какой-нибудь случайной величины. 
+    Бросаем две симметричные монеты. $\Omega = \{\text{ГГ, ГР, РГ, РР}\}$. Вероятность каждого исхода равна $\frac{1}{4}$. 
+    Пусть $\xi$ --- количество гербов. Для распределения нарисуем таблицу:
+    \renewcommand{\arraystretch}{2.2}
+    \begin{table}[h]
+    \centering
+    \begin{tabular}{|*{4}{>{\centering\arraybackslash}m{2cm}|}}
+    \hline
+    $x_i$            & $0$ & $1$ & $2$ \\
+    \hline
+    $P_{\xi} (i)$   & $\displaystyle \frac{1}{4}$ & $\displaystyle \frac{1}{2}$ & $\displaystyle \frac{1}{4}$ \\
+    \hline
+    \end{tabular}
+    \end{table} \leavevmode
+    \\
+    Сначала найдём математическое ожидание:
+    \[E(\xi) = 0 \cdot \frac{1}{4} + 1 \cdot \frac{1}{2} + 2 \cdot \frac{1}{4} = 1\]
+    Теперь найдём дисперсию:
+    \[D(\xi) = E(\xi^2) - (E(\xi))^2 = 0^2 \cdot \frac{1}{4} + 1^2 \cdot \frac{1}{2} + 2^2 \cdot \frac{1}{4} - 1^2 = \frac{1}{2}\]
+    И, наконец, найдём среднее квадратичное отклонение:
+    \[\sigma(\xi) = \sqrt{D(\xi)} = \frac{1}{\sqrt{2}}\]
+\end{example}
+
+\section{Независимость случайных величин}
+
+\begin{definition}
+  Пусть $\xi \sim (x_1, \ldots, x_m)$ и $\eta \sim (y_1, \ldots, y_n)$ --- случайные величины. 
+  Тогда $\xi$ и $\eta$ называются \textbf{независимыми}, если
+  \[P(\xi = x_k, \eta = y_j) = P(\xi = x_k) \cdot P(\eta = y_j) \quad \forall k, j\]
+\end{definition}
+
+\begin{remark}
+  В определении выше можно было прям положить события $A_k := \{\xi = x_k\}$ и $B_j := \{\eta = y_j\}$. 
+  Тогда определение независимости случайных величин можно переписать так:
+  \[P(A_k B_j) = P(A_k) \cdot P(B_j) \quad \forall k, j\]
+  Здесь уже мы явно оперируем независимостью событий, которую разбирали ранее.
+\end{remark}
+
+\begin{theorem}
+  Если $\xi$ и $\eta$ --- независимые случайные величины, то 
+  \[E(\xi\eta) = E(\xi) \cdot E(\eta)\]
+\end{theorem}
+
+\begin{proof}
+  \[E(\xi\eta) = \sum_{k=1}^m \sum_{j=1}^n x_k y_j P(\xi = x_k, \eta = y_j) =\]
+  \[= \sum_{k=1}^m \sum_{j=1}^n x_k y_j P(\xi = x_k) P(\eta = y_j) =\]
+  \[= \left(\sum_{k=1}^m x_k P(\xi = x_k)\right) \left(\sum_{j=1}^n y_j P(\eta = y_j)\right) = E(\xi) E(\eta)\]
+\end{proof}
+
+\section{Он не лает, не кусается. На прохожих не бросается...}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Бобик в гостях у Барбоса.jpg}
+\end{figure}
+
+\end{document}
