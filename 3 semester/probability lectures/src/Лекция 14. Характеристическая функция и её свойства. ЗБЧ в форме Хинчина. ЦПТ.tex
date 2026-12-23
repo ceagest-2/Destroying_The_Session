@@ -51,169 +51,174 @@
     \centering
     \includegraphics[width=0.3\linewidth]{самое начало.png}
 \end{figure} 
-Мы уже знаем, что $F_{\xi}(x) = P(\xi \le x)$. Но, оказывается, есть другой способ описания случайных величин, а именно Характеристическая функция:
-\[ \varphi_{\xi} (t) = E(e^{i\xi t}), t\in \mathbb{R} \] 
-Заметим, что мнимую экспоненту можем представить по формуле Тейлора как: $e^{i\xi t} = \cos \xi t + i\sin \xi t$.
-Также есть общее выражения для характеристической функции 
-\[ \varphi_{\xi} (t) = \int_{\Omega} e^{i\xi (\omega)t} \mathbb{P}(d\, \omega) \]   
-Здесь рассмотрим 2 случая. Когда дискретная случайная величина, то есть случайная величина, заданная таблицей: 
-
-
-\[ 
-\begin{array}{|c|c|c|c|}
-    \hline
-    x_1 & x_2 & \ldots & x_m \\ \hline
-    P_{\xi}(1) & P_{\xi}(2) & \ldots & P_{\xi}(m) \\ \hline
-\end{array}
-\]
-Здесь мы уже знаем следующую формулу: $\displaystyle E(g(\xi)) = \sum_{k=1}^{m} g(x_k) e^{itx_k}$. В этом случае $g(x)= e^{itx}$. 
-Тогда получим:
-\[ \varphi_{\xi} (t) = \sum_{k=1}^{m} e^{itx_k} P_{\xi}(k) \] 
-Теперь рассмотрим случай, когда у случайной величины есть плотность, то есть $\exists p_{\xi}(x)$. Мы уже знаем, что в этом случае справедлива следующая формула: $\displaystyle E(g(\xi)) = \int_{-\infty}^{+\infty} g(x) p_{\xi}(x) \,dx$. 
-Тогда получим:
-\[ \varphi_{\xi}(t) = \int_{-\infty}^{+\infty} e^{itx} p_{\xi}(x)\, dx\]  
+Статистика поведения случайной величины $\xi$ полностью описывается функцией распределения $F_{\xi}$ этой случайной величины. Оказывается, есть альтернативный способ описать статистику поведения случайной величины $\xi$, который состоит в использовании так называемой характеристической функции этой величины.
+\begin{definition}
+    \textbf{Характеристической функцией} случайной величины $\xi$ называется комплекснозначная функция $\varphi_{\xi}$ действительного аргумента $t \in \mathbb{R}$, определяемая как:
+    \[\varphi_{\xi}(t) = E(e^{it\xi}) = \int \limits_{\Omega} e^{it \xi(\omega)} \mathbb{P}(d \omega)\]
+\end{definition} \leavevmode
+\\
+Используя формулу Эйлера, эту функцию можно представить в виде:
+\[\varphi_{\xi}(t) = E(\cos t \xi) + i E(\sin t \xi),\]
+где $E(\cos t \xi)$ и $E(\sin t \xi)$ --- математические ожидания вещественнозначных случайных величин $\cos t \xi$ и $\sin t \xi$. \\ 
+С помощью формул для математического ожидания функции от случайной величины легко получить
+\paragraph{Формулы для вычисления характеристической функции.}
+\begin{itemize}
+    \item Для дискретной случайной величины:
+    \[ 
+    \begin{array}{|c|c|c|c|}
+        \hline
+        x_1 & x_2 & \ldots & x_m \\ \hline
+        P_{\xi}(1) & P_{\xi}(2) & \ldots & P_{\xi}(m) \\ \hline
+    \end{array}
+    \]
+    \[\varphi_{\xi}(t) = \sum_{k = 1}^m e^{it x_k} P(\xi = x_k)\]
+    \item Для абсолютно непрерывной случайной величины:
+    \[\varphi_{\xi}(t) = \int \limits_{-\infty}^{+\infty} e^{itx} p_{\xi}(x)\, dx\]
+\end{itemize}
 
 \subsection*{Свойства характеристической функции}
 \begin{enumerate}
     \item $\varphi_{\xi}(0) = 1$, $|\varphi_{\xi}(t)|\leq 1$
-    \item $\varphi_{\xi}(t)$ равномерно непрерывна на $\mathbb{R}$
+    \begin{proof}
+        \[\varphi_{\xi}(0) = E(e^{i \cdot 0 \cdot \xi}) = E(e^0) = E(1) = 1\]
+        \[\left\lvert \varphi_{\xi}(t) \right\rvert = \left\lvert E(e^{it \xi}) \right\rvert = \left\lvert \int \limits_{\Omega} e^{it \xi(\omega)} \mathbb{P}(d \omega) \right\rvert \leq \int \limits_{\Omega} \left\lvert e^{it \xi(\omega)} \right\rvert \mathbb{P}(d \omega) = \]
+        \[= E\left(\left\lvert e^{i t \xi}\right\rvert\right) = E\left(\sqrt{\cos^2t \xi + \sin^2 t \xi}\right) = E(1) = 1\]
+    \end{proof}
+    \item $\varphi_{\xi}$ равномерно непрерывна на $\mathbb{R}$
     \item $\overline{\varphi_{\xi}(t)} = \varphi_{\xi}(-t)$
-    \item $\varphi_{\xi}(t) = Re\, \varphi_{\xi}(t) \iff \xi$ симметрично распределена.\\
-    Симметрично распределена означает, что:
-    \[ P(\xi\in A) = P(\xi\in -A)\] 
-    \begin{figure}[H]
-    \centering
-    \includegraphics[width=0.4\linewidth]{4 свойство.png}
-\end{figure}  
-    \item Если $\exists E(|\xi|^k), k= 1,2, \ldots n$, тогда 
-    \[  \exists  \left.\frac{d^k \varphi(t)}{dt^k}\right|_{t=0} = i^k E(\xi^k) \Rightarrow E(\xi^k) = \frac{1}{i^k} \varphi^{(k)}(0) \]
+    \begin{proof}
+        \[\varphi_{\xi}(-t) = E(e^{i(-t) \xi}) = E(\cos (-t \xi) + i \sin (-t \xi)) = E(\cos t \xi - i \sin t \xi) = \]
+        \[= E(\cos t \xi) - i E(\sin t \xi) = \overline{E(\cos t \xi) + i E(\sin t \xi)} = \overline{\varphi_{\xi}(t)}\]
+    \end{proof}
+    \item $\varphi_{\xi}$ является вещественнозначной функцией тогда и только тогда, когда случайная величина $\xi$ симметрично распределена, то есть
+    \[ P(\xi \in A) = P(-\xi \in A) \quad \forall A \in \mathcal{B}(\mathbb{R})\] 
+    \begin{proof}
+        $(\Longleftarrow):$ Если распределение $\xi$ симметрично, то случайные величины $\xi$ и $-\xi$ одинаково распределены. Следовательно, $\varphi_{\xi}(t) = \varphi_{- \xi}(t)$. Но
+        \[\varphi_{-\xi}(t) = E(e^{i t (-\xi)}) = \varphi_{\xi}(-t) = [\text{свойство 3}] = \overline{\varphi_{\xi}(t)}\]
+        Таким образом, $\varphi_{\xi}(t) = \overline{\varphi_{\xi}(t)}$, что в точности означает требуемое. \\
+         $(\Longrightarrow):$ Если $\varphi_{\xi}$ является вещественнозначной, то $\varphi_{\xi}(t) = \overline{\varphi_{\xi}(t)}$. Тогда 
+         \[\varphi_{\xi}(t) = \overline{\varphi_{\xi}(t)} = [\text{свойство 3}] = \varphi_{\xi}(-t) = \varphi_{-\xi}(t)\]
+         По теореме единственности для характеристических функций (приведённой ниже), из равенства характеристических функций следует равенство распределений. Следовательно, $\xi$ и $-\xi$ одинаково распределены.
+    \end{proof}
+    \item Если существует $E(\left\lvert \xi \right\rvert^n) < +\infty$, то $\varphi_{\xi}$ является $n$ раз дифференцируемой функцией, причём  
+    \[E(\xi^k) = \frac{1}{i^k} \left.\frac{d^k \varphi_{\xi}(t)}{dt^k}\right|_{t=0} \quad \forall k \leq n\]
+    \begin{proof}
+        Формально дифференцируя по знаком интеграла/суммы (что допустимо при $E(\left\lvert \xi \right\rvert^n) < +\infty$), получаем:
+        \[\frac{d^k}{dt^k} \varphi_{\xi}(t) = \frac{d^k}{dt^k} E(e^{it \xi}) = E\left(\frac{d^k}{dt^k} e^{i t \xi}\right) = E((i \xi)^k e^{i t \xi}) = i^k E(\xi^k e^{it \xi})\]
+        Подставляя $t = 0$, имеем:
+        \[\left.\frac{d^k \varphi_{\xi}(t)}{dt^k}\right|_{t=0} = i^k E(\xi^k e^0) = i^k E(\xi^k)\]
+    \end{proof}
+    \item Если $\xi_1, \ldots, \xi_n$ --- независимые в совокупности случайные величины, то характеристическая функция их суммы равна произведению их характеристических функций:
+    \[\varphi_{\sum_{k = 1}^n \xi_k}(t) = \prod_{k = 1}^n \varphi_{\xi_k}(t)\]
+    \begin{proof}
+        Пусть $\zeta = \sum_{k = 1}^n \xi_k$. Тогда
+        \[\varphi_{\zeta}(t) = E(e^{it \zeta}) = E\left(e^{it \sum_{k = 1}^n \xi_k}\right) = E\left(\prod_{k = 1}^n e^{it \xi_k}\right) \; \boxed{=}\]
+        Поскольку случайные величины $\xi_1, \ldots, \xi_n$ независимы в совокупности, то и функции от них $e^{it \xi_1}, \ldots, e^{it \xi_n}$ также независимы в совокупности. Математическое ожидание произведения независимых в совокупности случайных величин равно произведению их математических ожиданий:
+        \[\boxed{=} \prod_{k = 1}^n E(e^{it \xi_k}) = \prod_{k = 1}^n \varphi_{\xi_k}(t)\]
+    \end{proof}
 \end{enumerate}
 
 \begin{theorem}
-    Если СВ $\xi$ и $\eta$ независимы, то 
-    \[ \varphi_{\xi+\eta}(t) = \varphi_{\xi}(t) \cdot \varphi_{\eta}(t) \]
-\end{theorem}
-
-\begin{proof}
-    По определению:
-    \[ \varphi_{\xi+\eta}(t) = E(e^{it(\xi+\eta)}) < E(e^{it\xi}\cdot e^{it\eta}) = E(e^{it\xi})\cdot E(e^{it\eta})  \] 
-    При этом величины $e^{it\xi}$ и  $e^{it\eta}$ также независимы (доказательство этого факта остаётся читателю как упражнение). 
-\end{proof}
-
-\begin{consequence}
-    Если $\xi_1, \xi_2, \ldots , \xi_n$ независимы в совокупности, то 
-    \[ \varphi_{\!\sum\limits_{k=1}^{n}\!\xi_k}(t) = \prod_{k=1}^{n}\varphi_{\xi_k}(t) \]
-\end{consequence}
-
-\begin{proof}
-    Доказательство по индукции. Здесь важно понимать, что благодаря тому, что $\xi_1, \xi_2, \ldots , \xi_n$ независимы в совокупности, то следующие величины также независимы: $\alpha = \xi_1+ \ldots + \xi_{n-1}$ и $\beta = \xi_n$. 
-    Тогда $\varphi_{\alpha+\beta} (t) = \varphi_{\alpha}(t) \cdot \varphi_{\beta}(t)$. Но, в силу предположения индукции, $\displaystyle \varphi_{\alpha}(t) = \prod_{k=1}^{n-1} \varphi_{\xi_k}(t)$, а $\varphi_{\beta}(t) = \varphi_{\xi_n}(t)$. 
-    Итого получили требуемое.
-\end{proof}
-
-\begin{theorem}
-    [единственности] Пусть $\xi$ и $\eta$ --- произвольные СВ. Тогда 
-    \[ F_{\xi}(x) = F_{\eta} (x) \ \forall x \iff \varphi_{\xi}(t) = \varphi_{\eta}(t) \ \forall t \]
-\end{theorem}
+    [единственности] Распределение случайной величины однозначно определяется её характеристической функцией. Иначе говоря, пусть $\xi$ и $\eta$ --- произвольные случайные величины. Тогда 
+    \[ F_{\xi}(x) = F_{\eta} (x) \quad \forall x \in \mathbb{R} \iff \varphi_{\xi}(t) = \varphi_{\eta}(t) \quad \forall t \in \mathbb{R} \]
+\end{theorem} \leavevmode
+\\
+При этом случайные величины $\xi$ и $\eta$ могут не совпадать. Такие случайные величины называются стохастически эквивалентными.
 
 \begin{definition}
-    Последовательность СВ $\xi_1, \xi_2, \ldots, \xi_n, \ldots$ слабо сходится к СВ $\xi_{*}$, если 
-    \[ F_{\xi_n}(x) \to F_{\xi_*}(x) \ \forall x\in \mathbb{C}_{\xi_*} \text{, где } \mathbb{C}_{\xi_*} = \{ x_0\in \mathbb{R}| F_{\xi_*}(x_0) \text{ --- непрерывна} \}   \] 
-\end{definition}
-
-\begin{theorem}
-    [непрерывности] Пусть $\xi_1, \xi_2, \ldots, \xi_n$ --- произвольная последовательность СВ.
+    Говорят, что последовательность случайных величин $\{\xi_n\}_{n = 1}^{\infty}$ \textbf{слабо сходится} (или \textbf{сходится по распределению}) к случайной величине $\xi_{\ast}$, и записывают это 
+    \[\xi_n \overset{W}{\longrightarrow} \xi_{\ast}, \; n \to \infty,\]
+    если последовательность их функций распределения $\{F_{\xi_n}\}_{n = 1}^{\infty}$ сходится поточечно к функции распределения $F_{\xi_{\ast}}$ во \underline{всех точках непрерывности} функции $F_{\xi_{\ast}}$, то есть
+    \[\lim_{n \to \infty} F_{\xi_n}(x) = F_{\xi_{\ast}}(x) \quad \forall x \in C(F_{\xi}),\]
+    где $C(F_{\xi_{\ast}})$ --- множество точек непрерывности функции $F_{\xi_{\ast}}$.
+\end{definition} \leavevmode
+\\
+Напомним, что функция распределения случайной величины $\xi$ может иметь не более, чем счётное число точек разрыва. Поэтому множество $\mathbb{R} \setminus C(F_{\xi})$ либо пусто, либо конечно, либо счётно.
+\begin{theorem}[непрерывности Леви]
+    Пусть $\{\xi_n\}_{n = 1}^{\infty}$ --- последовательность случайных величин.
     \begin{enumerate}
-        \item Если $\xi_n \xrightarrow{W} \xi_* $, то $\varphi_{\xi_n}(t) \to \varphi_{\xi_*} (t) \ \forall t$.
-        \item Если $\varphi_{\xi_n}(t)\to \psi(t) \ \forall t$, $|\psi(t)|< +\infty \ \forall t$. Причём, $\psi(t)$ непрерывна при $t=0$. Тогда 
-        \[ \exists \xi_*: \xi_n \xrightarrow{W} \xi_* \text{ и } \varphi_{\xi_*}(t) = \psi(t) \] 
+        \item \textbf{Прямое утверждение (необходимость).} Если $\xi_n \overset{W}{\longrightarrow} \xi_{\ast}, \; n \to \infty$, то последовательность их характеристических функций $\{\varphi_{\xi_n}\}_{n = 1}^{\infty}$ поточечно сходится к характеристической функции $\varphi_{\xi_{\ast}}$:
+        \[\xi_n \overset{W}{\longrightarrow} \xi_{\ast}, \; n \to \infty \implies \lim_{n \to \infty} \varphi_{\xi_n}(t) = \varphi_{\xi_{\ast}}(t) \quad \forall t \in \mathbb{R}\]
+        \item \textbf{Обратное утверждение (достаточность).} Если последовательность характеристических функций $\{\varphi_{\xi_n}\}_{n = 1}^{\infty}$ поточечно сходится к некоторой конечной комплекснозначной функции $\psi$, то есть 
+        \[\lim_{n \to \infty} \varphi_{\xi_n}(t) = \psi(t) \quad \forall t \in \mathbb{R},\]
+        и если предельная функция $\psi$ непрерывна в нуле, то существует такая случайная величина $\xi_{\ast}$, что:
+        \begin{enumerate}
+            \item $\xi_n \overset{W}{\longrightarrow} \xi_{\ast}, \; n \to \infty$
+            \item Предельная функция $\psi$ является характеристической функцией этой предельной случайной величины $\xi_{\ast}$, то есть $\psi = \varphi_{\xi_{\ast}}$.
+        \end{enumerate}
     \end{enumerate}
 \end{theorem}
 
 
-\section{ЗБЧ в форме Хинчина}
-Вспомним, что такое ЗБЧ. 
+\section{Закон больших чисел (ЗБЧ) в форме Хинчина}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{ЗБЧ.png}
 \end{figure} 
-\[ \langle \xi \rangle_n = \frac{1}{n} \sum_{k=1}^{n} \xi_k \to a=E(\xi) \]
-Ранее, в ЗБЧ Чебышева, мы уже доказали следующее: 
-\begin{equation}
-    \forall \varepsilon>0 \  P(|\langle \xi \rangle_n -a| \ge \varepsilon) \to 0, n\to \infty
-    \tag{*}
-    \label{eq:1}
-\end{equation}
+Как уже отмечалось ранее в начале 11 лекции, закон больших чисел в форме Чебышева доказывается для случайных величин в вероятностном пространстве общего вида так же, как и в 8 лекции. Используя метод характеристических функций, можно избавиться от условия конечности дисперсии в ЗБЧ в форме Чебышева.
 
-\begin{lemma}
-    \label{lem:2.1}
-    Если $\xi_n  \xrightarrow{W} \eta_a$, то 
-    \[ \forall \varepsilon>0 \ P(|\xi-a| > \varepsilon) \to 0 \]
+\begin{lemma} \label{lem:2.1}
+    Пусть $\{\xi_n\}_{n = 1}^{\infty}$ --- последовательность случайных величин. Пусть $\xi_a$ --- случайная величина, которая с вероятностью $1$ принимает значение $a$. Тогда
+    \[\xi_n \overset{W}{\longrightarrow} \xi_a, \; n \to \infty \implies \forall \varepsilon > 0 \quad \lim_{n \to \infty} P(\left\lvert\xi_n - a\right\rvert \geq \varepsilon) = 0 \]
 \end{lemma}
 
-\begin{theorem}
-    Пусть $\xi_1, \xi_2, \ldots, \xi_n$ --- последовательность одинаково распределённых независимых в совокупности СВ с конечным мат. ожиданием a.
-    Тогда выполнено \eqref{eq:1}. 
+\begin{theorem}[Хинчина]
+    Пусть $\{\xi_n\}_{n = 1}^{\infty}$ --- последовательность независимых в совокупности одинаково распределённых случайных величин. Пусть их математическое ожидание существует и конечно:
+    \[E(\xi_k) = a < \infty\]
+    Тогда 
+    \[\forall \varepsilon > 0 \quad \lim_{n \to \infty} P(\left\lvert \left\langle \xi \right\rangle_n - a\right\rvert \geq \varepsilon) = 0\]
 \end{theorem}
 
 \begin{proof}
-    Обозначим $\eta_n = \langle \xi \rangle_n$. Необходимо доказать, что $\eta_n \xrightarrow{W} \eta_a$ т.ч. $P(\eta_a=a)=1$. 
-    То есть эта предельная величина будет величиной со следующей таблицей:
-    \[ \begin{array}{|c|}
-        \hline
-        a \\ \hline
-        1 \\ \hline
-    \end{array} \]
-    Найдём следующую характеристическую функцию:
-    \[ \varphi_{\eta_n} (t) = E\left( e^{it \frac{1}{n}  \sum\limits_{k=1}^{n}\xi_k} \right) \boxed{=} \]   
-    Обозначим $\frac{t}{n} = t'$. Тогда
-    \[  \boxed{=} \  \varphi_{\sum\limits_{k=1}^{n}\xi_k} (t') = \varphi_{\sum\limits_{k=1}^{n}\xi_k} \left(\frac{t}{n}\right) = \prod_{k=1}^{n} \varphi_{\xi_k} \left(\frac{t}{n}\right) = \left[ \varphi_\xi \left(\frac{t}{n}\right)\right]^n \boxed{=} \]
-    Далее заметим, что нам известно, что есть конечное мат. ождание, а значит есть первая производная в нуле, а соответственно верно следующее:
-    \[ \varphi_{\xi_1} (t) = \varphi_{\xi_1}(0) + \varphi'_{\xi_1} (0)t + o(t) = 1+ iat+ o(t) \]  
-    Подставим это разложение в ряд Тейлора в предыдущую формулу и получим:
-    \[  \boxed{=}\  \left(1 + iat\frac{t}{n} + o\left(\frac{t}{n}\right)\right)^n = e^{iat}  = \psi(t) \]  
-    Но с другой стороны, по определению $e^{iat} = \varphi_{\eta_*} (t)$. 
+    Так как все $\xi_k$ одинаково распределены, их характеристические функции одинаковы:
+    \[\varphi_{\xi_k} = \varphi_{\xi} \quad \forall k \in \mathbb{N}\]
+    Используя свойство 6 характеристической функции для независимых в совокупности случайных величин, имеем:
+    \[\varphi_{\left\langle \xi \right\rangle_n}(t) = \varphi_{\frac{1}{n} \sum_{k = 1}^n \xi_k} (t) = \varphi_{\sum_{k = 1}^n \xi_k}\left(\frac{t}{n}\right) = \prod_{k = 1}^n \varphi_{\xi_k}\left(\frac{t}{n}\right) = \left(\varphi_{\xi}\left(\frac{t}{n}\right)\right)^n\]
+    Поскольку существует конечное математическое ожидание $E(\xi) = a$, характеристическую функцию $\varphi_{\xi}$ можно разложить по формуле Тейлора с остаточным членом в форме Пеано в окрестности нуля (в силу свойства 5 характеристической функции первая производная в нуле существует и равна $iE(\xi)$):
+    \[\varphi_{\xi}(u) = \varphi_{\xi}(0) + \varphi_{\xi}'(0)u + o(u) = 1 + i E(\xi)u + o(u) = 1 + iau + o(u), \; u \to 0\]
+    Подставим $u = \frac{t}{n}$. Так как $u \to 0, \; n \to \infty$, получаем:
+    \[\varphi_{\left\langle \xi \right\rangle_n}(t) = \left(1 + ia \frac{t}{n} + o \left(\frac{t}{n}\right)\right)^n, \; \; n \to \infty\]
+    Используя второй замечательный предел 
+    \[\lim_{n \to \infty} \left(1 + \frac{z}{n}\right)^n = e^z, \quad z \in \mathbb{C},\]
+    находим предел нашей последовательности:
+    \[\lim_{n \to \infty} \varphi_{\left\langle \xi \right\rangle_n}(t) = e^{iat} \quad \forall t \in \mathbb{R}\]
+    Предельная функция $e^{iat}$ является характеристической функцией для вырожденной случайной величины $\xi_a$, которая с вероятностью $1$ принимает значение $a$. \\
+    В силу второй части теоремы непрерывности Леви, имеем
+    \[\left\langle \xi \right\rangle_n  \overset{W}{\longrightarrow} \xi_a, \; n \to \infty\]
     Пользуясь леммой \ref{lem:2.1} получаем end of the proof.
 \end{proof}
 
 \begin{remark}
-    В предыдущей теореме конечность мат. ожидания надо понимать в строгом смысле, то есть интеграл определяющий должен абсолютно сходиться. 
+    Условие конечности математического ожидания в теореме Хинчина, определённого как абсолютно сходящийся ряд/интеграл, ослабить нельзя.
 \end{remark}
 
 \section{Центральная предельная теорема}
 
 \begin{theorem}
-    Пусть $\xi_1, \xi_2, \ldots \xi_n$ --- последовательность одинаково распределённых независимых в совокупности СВ с конечным мат. ожиданием a и дисперсией $\sigma^2$.
-    Рассмотрим случайную величину 
-    \[ \gamma_n= \left[ \sum_{k=1}^{n} \xi_k \right]_n =  \frac{\sum{\xi_k} - E(\sum \xi_k)}{\sqrt{D(\sum \xi_k)}} \]
-    Тогда утверждается, что
-    \[ \gamma_n= \left[ \sum_{k=1}^{n} \xi_k \right]_n =  \frac{\sum{\xi_k} - E(\sum \xi_k)}{\sqrt{D(\sum \xi_k)}} \xrightarrow{W} N(0,1) \]
-    Также можно записать это в следующем виде:
-    \[ P(\gamma_n \in [a,b]) \xrightarrow[n\to \infty]{} \int_{a}^{b} \frac{e^{-\frac{x^2}{2}}}{\sqrt{2\pi}} \,dx \] 
+    Пусть $\{\xi_n\}_{n = 1}^{\infty}$ --- последовательность независимых в совокупности одинаково распределённых случайных величин. Пусть существуют конечные математическое ожидание $E(\xi_k) = a$ и дисперсия $D(\xi_k) = \sigma^2 > 0$.
+    Рассмотрим сумму $S_n = \sum_{k = 1}^n \xi_k$ и её нормировку:
+    \[\gamma_n = \frac{S_n - E(S_n)}{\sqrt{D(S_n)}} = \frac{\sum_{k = 1}^n \xi_k - na}{\sigma \sqrt{n}}\]
+    Тогда $\{\gamma_n\}_{n = 1}^{\infty}$ \underline{слабо сходится} к стандартной нормальной случайной величине $\zeta \sim \mathcal{N}(0, 1)$. \\
+    Для приложений полезно записать это в следующей форме:
+    \[ \lim_{n \to \infty} P(\gamma_n \in [a,b]) = \frac{1}{\sqrt{2 \pi}} \int_{a}^{b} e^{-x^2/2} \,dx \] 
 \end{theorem}
 
-\begin{remark}
-    Надеемся, что все знают следующее:
-    \[ \varphi_{N(0,1)}(t) = e^{-\frac{t^2}{2}} \] 
-\end{remark}
-
 \begin{proof}
-    Для доказательства ЦПТ нам необходимо доказать следующее:
-    \[ \varphi_{\gamma_n}(t) \to \varphi_{N(0,1)}(t) = e^{-\frac{t^2}{2}} \]   
-    Представим $\gamma_n$ в следующем виде:
-    \[ \gamma_n = \frac{\sum \xi_k^c}{\sqrt{n}\sigma} \]   
-    Для тех, кто не помнит, что такое центровка, напомним: $\xi_k^c = \xi_k - a$. 
-    \[ \varphi_{\gamma_n} (t) = E \left( e^{-t \left(\frac{\sum \xi_k^c}{\sqrt{n}\sigma}\right)}  \right) \boxed{=}  \]
-    Обозначим $t'= \frac{t}{\sqrt{n}\sigma}$. Тогда:
-    \[ \boxed{=} \ \varphi_{\scriptscriptstyle\sum \xi_k^c} \left(\frac{t}{\sqrt{n}\sigma}\right)  = \prod_{k=1}^n \varphi_{\xi_k^c} \left( \frac{t}{\sqrt{n}\sigma} \right) = \left( \varphi_{\xi_1^c} \left(\frac{t}{\sqrt{n}\sigma}\right) \right)^n {\color{red}\boxed{=}} \]
-    Теперь нам снова необходимо разложение в ряд Тейлора:
-    \[ \varphi_{\xi_1^c}(t) = 1+ \varphi'(0)t + \frac{\varphi''(0)}{2}t^2 + o(t^2) \] 
-    Посколько величина центрированая, то её мат. ожидание = 0, тогда линейного члена не будет и итого:
-    \[ \varphi_{\xi_1^c}(t) = 1 - \frac{\sigma^2}{2}t^2 + o(t^2) \] 
-    \[ {\color{red}\boxed{=}} \ \left(1-\frac{\sigma^2}{2}\frac{t^2}{n\sigma^2} + o\left(\frac{t^2}{n\sigma^2}\right)\right)^n \to e^{-\frac{t^2}{2}}  \]   
+    Введём центрированные случайные величины $\xi_k^c = \xi_k - a$. Для них $E(\xi_k^c) = 0$ и $D(\xi_k^c) = \sigma^2$. Тогда нормированную сумму можно переписать в виде
+    \[\gamma_n = \frac{\sum_{k = 1}^n (\xi_k - a)}{\sigma \sqrt{n}} = \frac{1}{\sigma \sqrt{n}} \sum_{k = 1}^n \xi_k^c\]
+    Следовательно,
+    \[\varphi_{\gamma_n}(t) = \varphi_{\sum_{k = 1}^n \xi_k^c} \left(\frac{t}{\sigma \sqrt{n}}\right) = \left(\varphi_{\xi^c} \left(\frac{t}{\sigma \sqrt{n}}\right)\right)^n,\]
+    где $\varphi_{\xi^c}$ --- характеристическая функция любой из одинаково распределённых центрированных случайных величин $\xi_k^c$. \\
+    Так как существуют первые два момента ($E(\xi^c) = 0$, $E((\xi^c)^2) = D(\xi^c) = \sigma^2$), характеристическую функцию $\varphi_{\xi^c}$ по свойству $5$ характеристической функции можно разложить по формуле Тейлора с остаточным членом в форме Пеано в окрестности нуля до членов второго порядка:
+    \[\varphi_{\xi^c}(u) = \varphi_{\xi^c}(0) + \varphi'_{\xi^c}(0)u + \frac{\varphi''_{\xi^c}(0)}{2}u^2 + o(u^2) = 1 + i E(\xi^c)u + \frac{i^2 E((\xi^c)^2)}{2}u^2 + o(u^2), \; u \to 0\]
+    Учитывая значения $E(\xi^c) = 0$ и $E((\xi^c)^2) = \sigma^2$, получаем:
+    \[\varphi_{\xi^c}(u) = 1 - \frac{\sigma^2}{2}u^2 + o(u^2), \; u \to 0\]
+    Подставляя $u = \frac{t}{\sigma \sqrt{n}}$, приходим к разложению
+    \[\varphi_{\xi^c} \left(\frac{t}{\sigma \sqrt{n}}\right) = 1 - \frac{\sigma^2}{2} \cdot \frac{t^2}{\sigma^2 n} + o \left(\frac{t^2}{\sigma^2 n}\right) = 1 - \frac{t^2}{2n} + o\left(\frac{1}{n}\right), \; n \to \infty\]
+    Используя полученную выше формулу для $\varphi_{\gamma_n}$, найдём предел:
+    \[\lim_{n \to \infty} \varphi_{\gamma_n}(t) = \lim_{n \to \infty} \left(1 - \frac{t^2}{2n} + o\left(\frac{1}{n}\right)\right)^n = [\text{второй замечательный предел}] = e^{-t^2/2} \quad \forall t \in \mathbb{R}\]
+    Несложно видеть, что предельная функция $e^{-t^2/2}$ является характеристической функцией стандартного нормального распределения $\mathcal{N}(0, 1)$. В силу второй части теоремы непрерывности Леви, из сходимости характеристических функций следует слабая сходимость случайных величин:
+    \[\gamma_n \overset{W}{\longrightarrow} \zeta \sim \mathcal{N}(0, 1), \; n \to \infty\]
 \end{proof}
-
-
-
 
 \end{document}
